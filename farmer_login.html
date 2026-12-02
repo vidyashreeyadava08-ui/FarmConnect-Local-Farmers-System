@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Login - FarmConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff9ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            width: 340px;
+            max-width: 85%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #e5d9c9;
+        }
+
+        h2 {
+            color: #f16b55;
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #f16b55;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #db503e;
+        }
+
+        a {
+            color: #db503e;
+            text-decoration: none;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        .language-area {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .language-select {
+            padding: 8px;
+            border: 1px solid #f0e7db;
+            border-radius: 6px;
+            background: #fff9ef;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="language-area">
+        <select id="languageSelect" class="language-select"
+                aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+
+    <h2 id="heading">🌱 Farmer Login</h2>
+
+    <form method="POST" action="/farmer-login">
+
+        <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+        >
+
+        <button type="submit" id="loginButton">Login</button>
+
+    </form>
+
+    <p>
+        <span id="newFarmer">New farmer?</span>
+        <a href="/farmer-register" id="registerLink">Register here</a>
+    </p>
+
+    <p>
+        <a href="/" id="homeLink">Back to Home</a>
+    </p>
+
+</div>
+
+<script>
+    const translations = {
+        en: {
+            heading: "🌱 Farmer Login",
+            email: "Enter your email",
+            password: "Enter your password",
+            login: "Login",
+            newFarmer: "New farmer?",
+            register: "Register here",
+            home: "Back to Home"
+        },
+
+        kn: {
+            heading: "🌱 ರೈತ ಲಾಗಿನ್",
+            email: "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+            password: "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+            login: "ಲಾಗಿನ್",
+            newFarmer: "ಹೊಸ ರೈತರೇ?",
+            register: "ಇಲ್ಲಿ ನೋಂದಾಯಿಸಿ",
+            home: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+        },
+
+        te: {
+            heading: "🌱 రైతు లాగిన్",
+            email: "మీ ఇమెయిల్ నమోదు చేయండి",
+            password: "మీ పాస్‌వర్డ్ నమోదు చేయండి",
+            login: "లాగిన్",
+            newFarmer: "కొత్త రైతా?",
+            register: "ఇక్కడ నమోదు చేసుకోండి",
+            home: "హోమ్‌కు తిరిగి వెళ్లండి"
+        },
+
+        ta: {
+            heading: "🌱 விவசாயி உள்நுழைவு",
+            email: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+            password: "உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
+            login: "உள்நுழைக",
+            newFarmer: "புதிய விவசாயியா?",
+            register: "இங்கே பதிவு செய்யவும்",
+            home: "முகப்புக்குத் திரும்பு"
+        },
+
+        hi: {
+            heading: "🌱 किसान लॉगिन",
+            email: "अपना ईमेल दर्ज करें",
+            password: "अपना पासवर्ड दर्ज करें",
+            login: "लॉगिन करें",
+            newFarmer: "नए किसान हैं?",
+            register: "यहाँ पंजीकरण करें",
+            home: "होम पर वापस जाएँ"
+        }
+    };
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    function changeLanguage(language) {
+        const t = translations[language] || translations.en;
+
+        document.getElementById("heading").textContent = t.heading;
+        document.getElementById("email").placeholder = t.email;
+        document.getElementById("password").placeholder = t.password;
+        document.getElementById("loginButton").textContent = t.login;
+        document.getElementById("newFarmer").textContent = t.newFarmer;
+        document.getElementById("registerLink").textContent = t.register;
+        document.getElementById("homeLink").textContent = t.home;
+
+        document.documentElement.lang = language;
+
+        localStorage.setItem("farmconnect_language", language);
+    }
+
+    const savedLanguage =
+        localStorage.getItem("farmconnect_language") || "en";
+
+    languageSelect.value = savedLanguage;
+    changeLanguage(savedLanguage);
+
+    languageSelect.addEventListener("change", function () {
+        changeLanguage(this.value);
+    });
+</script>
+
+</body>
+</html>

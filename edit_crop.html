@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Crop | FarmConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #edf3e9;
+            color: #243b2b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(28, 58, 35, 0.10);
+        }
+
+        .language-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #d5e1d5;
+            border-radius: 8px;
+            background: #fbfdfb;
+            color: #24613b;
+            cursor: pointer;
+        }
+
+        h1 { color: #1e5734; margin-top: 0; }
+        p { color: #68786b; }
+
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5e1d5;
+            border-radius: 9px;
+            font-size: 15px;
+            background: #fbfdfb;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .preview {
+            width: 150px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #24613b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #17472a; }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #24613b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="language-area">
+        <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+
+    <h1 data-i18n="title">🌱 Edit Your Crop</h1>
+    <p data-i18n="subtitle">Update your crop information below.</p>
+
+    <form
+        action="{{ url_for('edit_crop', crop_id=crop['id']) }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <label for="crop_name" data-i18n="cropName">Crop Name</label>
+        <input
+            type="text"
+            id="crop_name"
+            name="crop_name"
+            value="{{ crop['crop_name'] }}"
+            required
+        >
+
+        <label for="description" data-i18n="description">Description</label>
+        <textarea id="description" name="description"
+        >{{ crop['description'] or '' }}</textarea>
+
+        <label for="quantity" data-i18n="quantity">Quantity (kg)</label>
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            step="0.01"
+            min="0.01"
+            value="{{ crop['quantity'] }}"
+            required
+        >
+
+        <label for="price" data-i18n="price">Price per kg (₹)</label>
+        <input
+            type="number"
+            id="price"
+            name="price"
+            step="0.01"
+            min="0.01"
+            value="{{ crop['price'] }}"
+            required
+        >
+
+        <label for="location" data-i18n="location">Farm Location</label>
+        <input
+            type="text"
+            id="location"
+            name="location"
+            value="{{ crop['location'] or '' }}"
+            required
+        >
+
+        <label for="harvest" data-i18n="harvest">Expected Harvest Date</label>
+        <input
+            type="date"
+            id="harvest"
+            name="expected_harvest_date"
+            value="{{ crop['expected_harvest_date'] or '' }}"
+            required
+        >
+
+        <label data-i18n="currentPhoto">Current Crop Photo</label>
+
+        {% if crop['image'] %}
+            <img
+                class="preview"
+                src="{{ url_for('static', filename='uploads/' + crop['image']) }}"
+                alt="Current crop photo"
+            >
+        {% else %}
+            <p data-i18n="noPhoto">No photo uploaded.</p>
+        {% endif %}
+
+        <label for="image" data-i18n="newPhoto">
+            Choose a New Photo (Optional)
+        </label>
+        <input
+            type="file"
+            id="image"
+            name="image"
+            accept=".jpg,.jpeg,.png,.webp"
+        >
+
+        <button type="submit" data-i18n="save">
+            Save Crop Changes
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('farmer_dashboard') }}"
+       data-i18n="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+const translations = {
+    en: {
+        title: "🌱 Edit Your Crop",
+        subtitle: "Update your crop information below.",
+        cropName: "Crop Name",
+        description: "Description",
+        quantity: "Quantity (kg)",
+        price: "Price per kg (₹)",
+        location: "Farm Location",
+        harvest: "Expected Harvest Date",
+        currentPhoto: "Current Crop Photo",
+        noPhoto: "No photo uploaded.",
+        newPhoto: "Choose a New Photo (Optional)",
+        save: "Save Crop Changes",
+        back: "← Back to Dashboard"
+    },
+
+    kn: {
+        title: "🌱 ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಸಂಪಾದಿಸಿ",
+        subtitle: "ನಿಮ್ಮ ಬೆಳೆಯ ಮಾಹಿತಿಯನ್ನು ನವೀಕರಿಸಿ.",
+        cropName: "ಬೆಳೆಯ ಹೆಸರು",
+        description: "ವಿವರಣೆ",
+        quantity: "ಪ್ರಮಾಣ (ಕೆಜಿ)",
+        price: "ಪ್ರತಿ ಕೆಜಿಗೆ ಬೆಲೆ (₹)",
+        location: "ಕೃಷಿ ಸ್ಥಳ",
+        harvest: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು ದಿನಾಂಕ",
+        currentPhoto: "ಪ್ರಸ್ತುತ ಬೆಳೆಯ ಫೋಟೋ",
+        noPhoto: "ಯಾವುದೇ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿಲ್ಲ.",
+        newPhoto: "ಹೊಸ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ (ಐಚ್ಛಿಕ)",
+        save: "ಬೆಳೆಯ ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+        back: "← ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ"
+    },
+
+    te: {
+        title: "🌱 మీ పంటను సవరించండి",
+        subtitle: "మీ పంట సమాచారాన్ని నవీకరించండి.",
+        cropName: "పంట పేరు",
+        description: "వివరణ",
+        quantity: "పరిమాణం (కిలోలు)",
+        price: "కిలోకు ధర (₹)",
+        location: "వ్యవసాయ స్థలం",
+        harvest: "అంచనా పంట కోత తేదీ",
+        currentPhoto: "ప్రస్తుత పంట ఫోటో",
+        noPhoto: "ఫోటో అప్‌లోడ్ చేయలేదు.",
+        newPhoto: "కొత్త ఫోటో ఎంచుకోండి (ఐచ్ఛికం)",
+        save: "పంట మార్పులను సేవ్ చేయండి",
+        back: "← డాష్‌బోర్డ్‌కు తిరిగి వెళ్లండి"
+    },
+
+    ta: {
+        title: "🌱 உங்கள் பயிரைத் திருத்தவும்",
+        subtitle: "உங்கள் பயிர் தகவலைப் புதுப்பிக்கவும்.",
+        cropName: "பயிரின் பெயர்",
+        description: "விளக்கம்",
+        quantity: "அளவு (கிலோ)",
+        price: "ஒரு கிலோ விலை (₹)",
+        location: "விவசாய இடம்",
+        harvest: "எதிர்பார்க்கப்படும் அறுவடை தேதி",
+        currentPhoto: "தற்போதைய பயிர் புகைப்படம்",
+        noPhoto: "புகைப்படம் பதிவேற்றப்படவில்லை.",
+        newPhoto: "புதிய புகைப்படத்தைத் தேர்ந்தெடுக்கவும் (விருப்பம்)",
+        save: "பயிர் மாற்றங்களைச் சேமிக்கவும்",
+        back: "← டாஷ்போர்டுக்குத் திரும்பவும்"
+    },
+
+    hi: {
+        title: "🌱 अपनी फसल संपादित करें",
+        subtitle: "अपनी फसल की जानकारी अपडेट करें।",
+        cropName: "फसल का नाम",
+        description: "विवरण",
+        quantity: "मात्रा (किलोग्राम)",
+        price: "प्रति किलोग्राम कीमत (₹)",
+        location: "खेत का स्थान",
+        harvest: "अपेक्षित कटाई की तारीख",
+        currentPhoto: "वर्तमान फसल की फोटो",
+        noPhoto: "कोई फोटो अपलोड नहीं की गई है।",
+        newPhoto: "नई फोटो चुनें (वैकल्पिक)",
+        save: "फसल के बदलाव सेव करें",
+        back: "← डैशबोर्ड पर वापस जाएं"
+    }
+};
+
+function changeLanguage(language) {
+    const selected = translations[language] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+    });
+
+    document.documentElement.lang = language;
+    localStorage.setItem("farmconnect_language", language);
+}
+
+const languageSelect = document.getElementById("languageSelect");
+const savedLanguage = localStorage.getItem("farmconnect_language") || "en";
+
+languageSelect.value = savedLanguage;
+changeLanguage(savedLanguage);
+
+languageSelect.addEventListener("change", function() {
+    changeLanguage(this.value);
+});
+</script>
+
+</body>
+</html>

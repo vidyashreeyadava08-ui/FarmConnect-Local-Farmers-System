@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration | FarmConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #edf3e9;
+            color: #243b2b;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(28, 58, 35, 0.10);
+        }
+
+        .language-area {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #d5e1d5;
+            border-radius: 7px;
+            color: #24613b;
+            background: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e5734;
+        }
+
+        p {
+            text-align: center;
+            color: #68786b;
+        }
+
+        label {
+            display: block;
+            margin-top: 17px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #d5e1d5;
+            border-radius: 8px;
+            background: #fbfdfb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #24613b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #17472a;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #24613b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="language-area">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+
+    <h2 data-i18n="title">🛒 Customer Registration</h2>
+
+    <p data-i18n="subtitle">
+        Create your FarmConnect customer account
+    </p>
+
+    <form method="POST" action="{{ url_for('customer_register') }}">
+
+        <label for="name" data-i18n="name">
+            Full Name
+        </label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="email" data-i18n="email">
+            Email Address
+        </label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="password" data-i18n="password">
+            Password
+        </label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+        >
+
+        <label for="phone" data-i18n="phone">
+            Phone Number
+        </label>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter 10-digit phone number"
+            pattern="[0-9]{10}"
+            required
+        >
+
+        <button type="submit" data-i18n="register">
+            Register
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('customer_login') }}"
+       class="back" data-i18n="login">
+        Already registered? Login
+    </a>
+
+    <a href="{{ url_for('home') }}"
+       class="back" data-i18n="home">
+        Back to Home
+    </a>
+
+</div>
+
+<script>
+const translations = {
+    en: {
+        title: "🛒 Customer Registration",
+        subtitle: "Create your FarmConnect customer account",
+        name: "Full Name",
+        email: "Email Address",
+        password: "Password",
+        phone: "Phone Number",
+        register: "Register",
+        login: "Already registered? Login",
+        home: "Back to Home",
+        namePlaceholder: "Enter your full name",
+        emailPlaceholder: "Enter your email",
+        passwordPlaceholder: "Create a password",
+        phonePlaceholder: "Enter 10-digit phone number"
+    },
+
+    kn: {
+        title: "🛒 ಗ್ರಾಹಕರ ನೋಂದಣಿ",
+        subtitle: "ನಿಮ್ಮ FarmConnect ಗ್ರಾಹಕ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+        name: "ಪೂರ್ಣ ಹೆಸರು",
+        email: "ಇಮೇಲ್ ವಿಳಾಸ",
+        password: "ಪಾಸ್‌ವರ್ಡ್",
+        phone: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ",
+        register: "ನೋಂದಣಿ ಮಾಡಿ",
+        login: "ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಿದ್ದೀರಾ? ಲಾಗಿನ್ ಮಾಡಿ",
+        home: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+        namePlaceholder: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        emailPlaceholder: "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+        passwordPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        phonePlaceholder: "10 ಅಂಕಿಯ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ"
+    },
+
+    te: {
+        title: "🛒 కస్టమర్ నమోదు",
+        subtitle: "మీ FarmConnect కస్టమర్ ఖాతాను సృష్టించండి",
+        name: "పూర్తి పేరు",
+        email: "ఈమెయిల్ చిరునామా",
+        password: "పాస్‌వర్డ్",
+        phone: "ఫోన్ నంబర్",
+        register: "నమోదు చేయండి",
+        login: "ఇప్పటికే నమోదు చేసుకున్నారా? లాగిన్ చేయండి",
+        home: "హోమ్‌కు తిరిగి వెళ్లండి",
+        namePlaceholder: "మీ పూర్తి పేరును నమోదు చేయండి",
+        emailPlaceholder: "మీ ఈమెయిల్ నమోదు చేయండి",
+        passwordPlaceholder: "పాస్‌వర్డ్ సృష్టించండి",
+        phonePlaceholder: "10 అంకెల ఫోన్ నంబర్ నమోదు చేయండి"
+    },
+
+    ta: {
+        title: "🛒 வாடிக்கையாளர் பதிவு",
+        subtitle: "உங்கள் FarmConnect வாடிக்கையாளர் கணக்கை உருவாக்கவும்",
+        name: "முழு பெயர்",
+        email: "மின்னஞ்சல் முகவரி",
+        password: "கடவுச்சொல்",
+        phone: "தொலைபேசி எண்",
+        register: "பதிவு செய்யவும்",
+        login: "ஏற்கனவே பதிவு செய்துள்ளீர்களா? உள்நுழையவும்",
+        home: "முகப்புக்குத் திரும்பவும்",
+        namePlaceholder: "உங்கள் முழு பெயரை உள்ளிடவும்",
+        emailPlaceholder: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+        passwordPlaceholder: "கடவுச்சொல்லை உருவாக்கவும்",
+        phonePlaceholder: "10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்"
+    },
+
+    hi: {
+        title: "🛒 ग्राहक पंजीकरण",
+        subtitle: "अपना FarmConnect ग्राहक खाता बनाएं",
+        name: "पूरा नाम",
+        email: "ईमेल पता",
+        password: "पासवर्ड",
+        phone: "फोन नंबर",
+        register: "पंजीकरण करें",
+        login: "पहले से पंजीकृत हैं? लॉगिन करें",
+        home: "होम पर वापस जाएं",
+        namePlaceholder: "अपना पूरा नाम दर्ज करें",
+        emailPlaceholder: "अपना ईमेल दर्ज करें",
+        passwordPlaceholder: "पासवर्ड बनाएं",
+        phonePlaceholder: "10 अंकों का फोन नंबर दर्ज करें"
+    }
+};
+
+function changeLanguage(language) {
+    const selected = translations[language] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+    });
+
+    document.getElementById("name").placeholder =
+        selected.namePlaceholder;
+
+    document.getElementById("email").placeholder =
+        selected.emailPlaceholder;
+
+    document.getElementById("password").placeholder =
+        selected.passwordPlaceholder;
+
+    document.getElementById("phone").placeholder =
+        selected.phonePlaceholder;
+
+    document.documentElement.lang = language;
+
+    localStorage.setItem("farmconnect_language", language);
+}
+
+const languageSelect = document.getElementById("languageSelect");
+
+const savedLanguage =
+    localStorage.getItem("farmconnect_language") || "en";
+
+languageSelect.value = savedLanguage;
+changeLanguage(savedLanguage);
+
+languageSelect.addEventListener("change", function() {
+    changeLanguage(this.value);
+});
+</script>
+
+</body>
+</html>

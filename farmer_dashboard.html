@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmConnect - Farmer Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6ef;
+            color: #263b2b;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 245px;
+            height: 100vh;
+            background: #173f2a;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 10px 12px;
+        }
+
+        .logo span {
+            color: #c9df9b;
+        }
+
+        .sidebar-subtitle {
+            color: #b8cbb9;
+            font-size: 12px;
+            margin: 0 10px 35px;
+        }
+
+        .nav-title {
+            color: #a9c4a9;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 0 10px 14px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            color: #e0ebdf;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #326345;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom a {
+            background: #d9a441;
+            color: #173f2a;
+            justify-content: center;
+        }
+
+        .main {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        }
+
+        header h2 {
+            color: #1c4b30;
+            font-size: 21px;
+        }
+
+        .header-user {
+            color: #627363;
+            font-size: 14px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .language-select {
+            padding: 9px;
+            border: 1px solid #d8e2d5;
+            border-radius: 8px;
+            background: #fff9ef;
+            color: #263b2b;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1350px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1d5436, #39764a);
+            color: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #e0eddf;
+            line-height: 1.6;
+        }
+
+        .welcome-icon {
+            font-size: 65px;
+            position: absolute;
+            right: 35px;
+            top: 25px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            color: #1c4b30;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(35,65,40,.07);
+            margin-bottom: 30px;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 5px 20px rgba(35,65,40,.07);
+            border-top: 4px solid #39764a;
+        }
+
+        .weather-location {
+            font-size: 18px;
+            font-weight: bold;
+            color: #205336;
+            margin-bottom: 8px;
+        }
+
+        .weather-condition {
+            color: #647367;
+            margin-bottom: 17px;
+            font-size: 14px;
+        }
+
+        .weather-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .weather-stat {
+            background: #f1f6ed;
+            padding: 13px;
+            border-radius: 10px;
+        }
+
+        .weather-stat strong {
+            display: block;
+            font-size: 19px;
+            color: #245b38;
+            margin-top: 5px;
+        }
+
+        .weather-stat small {
+            color: #718174;
+            font-size: 12px;
+        }
+
+        .weather-advice {
+            margin-top: 15px;
+            padding: 13px;
+            background: #fff8e9;
+            color: #77551b;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .weather-time {
+            margin-top: 12px;
+            font-size: 11px;
+            color: #829183;
+        }
+
+        .weather-error {
+            background: #fff1ed;
+            color: #a34435;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            color: #829183;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            background: #e6ede3;
+            color: #58715c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+        }
+
+        .step.active {
+            color: #1d5436;
+        }
+
+        .step.active .step-number {
+            background: #1d5436;
+            color: white;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .step-content h3 {
+            color: #245537;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #354c39;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e2d5;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            background: #fbfdf9;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #39764a;
+            box-shadow: 0 0 0 3px rgba(57,118,74,.1);
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 9px;
+            padding: 12px 24px;
+        }
+
+        .next-btn, .submit-btn {
+            background: #245b38;
+            color: white;
+        }
+
+        .prev-btn {
+            background: #e8eee5;
+            color: #31533a;
+        }
+
+        .review-box {
+            background: #f1f6ed;
+            padding: 22px;
+            border-radius: 12px;
+            line-height: 1.8;
+            color: #456149;
+        }
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .crop-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(35,65,40,.08);
+        }
+
+        .crop-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #e9efe5;
+        }
+
+        .no-image {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e9efe5;
+            font-size: 48px;
+        }
+
+        .crop-info {
+            padding: 18px;
+        }
+
+        .crop-info h3 {
+            color: #205336;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+        }
+
+        .crop-info p {
+            font-size: 14px;
+            color: #647367;
+            margin: 8px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .crop-price {
+            color: #bd8524 !important;
+            font-weight: bold;
+            font-size: 17px !important;
+        }
+
+        .crop-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            align-items: center;
+        }
+
+        .edit-btn {
+            background: #e8f0e5;
+            color: #245b38;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: #fbe9e7;
+            color: #b33c32;
+            padding: 9px 15px;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            color: #718174;
+        }
+
+        footer {
+            background: #173f2a;
+            color: #dbe8d8;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width:800px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 16px;
+            }
+
+            .logo {
+                margin-bottom: 5px;
+            }
+
+            .sidebar-subtitle, .nav-title {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+                margin-top: 15px;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 11px 5px;
+                font-size: 12px;
+                margin: 0;
+                text-align: center;
+            }
+
+            .sidebar-bottom {
+                margin-top: 12px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            header {
+                padding: 15px 4%;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 20px;
+            }
+
+            .welcome {
+                padding: 25px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+                max-width: 80%;
+            }
+
+            .welcome-icon {
+                font-size: 42px;
+                right: 15px;
+                top: 20px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .steps {
+                gap: 2px;
+            }
+
+            .step {
+                font-size: 10px;
+            }
+
+            .step-number {
+                width: 29px;
+                height: 29px;
+            }
+        }
+
+        @media(max-width:420px) {
+            .sidebar nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-user {
+                font-size: 12px;
+            }
+        }
+
+        /* FARMCONNECT COLORFUL FARMER THEME */
+        body {
+            background: #f7f8f2;
+            color: #26382d;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #245b3d 0%, #173f35 100%);
+            border-right: 4px solid #f2bd4b;
+        }
+
+        .logo span { color: #f6cf69; }
+        .sidebar-subtitle { color: #d8eadb; }
+        .nav-title { color: #f4cf78; }
+
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(90deg, #e5b94f, #f4d887);
+            color: #24452f;
+            box-shadow: 0 5px 14px rgba(0,0,0,.12);
+        }
+
+        .sidebar-bottom a {
+            background: linear-gradient(90deg, #f0b94c, #f7d77c);
+            color: #28432f;
+        }
+
+        header {
+            background: linear-gradient(100deg, #ffffff 0%, #fff9e9 100%);
+            border-bottom: 1px solid #eee4c9;
+        }
+
+        header h2, .section-title { color: #245b3d; }
+
+        .language-select {
+            background: #fff8e8;
+            border-color: #e7c978;
+        }
+
+        .welcome {
+            background:
+                radial-gradient(circle at 90% 15%, rgba(255,220,128,.35), transparent 25%),
+                linear-gradient(120deg, #236342 0%, #39845b 55%, #6c9c55 100%);
+            box-shadow: 0 12px 28px rgba(35,99,66,.18);
+        }
+
+        .welcome-icon { filter: drop-shadow(0 5px 8px rgba(0,0,0,.15)); }
+
+        .card, .weather-card, .crop-card {
+            border: 1px solid #edf0e5;
+            box-shadow: 0 8px 24px rgba(42,73,48,.08);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .weather-card:nth-child(4n+1) { border-top: 5px solid #3b9b72; }
+        .weather-card:nth-child(4n+2) { border-top: 5px solid #e6b64b; }
+        .weather-card:nth-child(4n+3) { border-top: 5px solid #65a9d6; }
+        .weather-card:nth-child(4n+4) { border-top: 5px solid #d98258; }
+
+        .weather-location, .crop-info h3 { color: #245b3d; }
+
+        .weather-stat {
+            background: #f0f7ee;
+            border: 1px solid #e2eddf;
+        }
+        .weather-stat:nth-child(4n+2) { background: #fff8e8; border-color: #f4e6bd; }
+        .weather-stat:nth-child(4n+3) { background: #edf6fc; border-color: #dcecf7; }
+        .weather-stat:nth-child(4n+4) { background: #fff1e9; border-color: #f5dfd2; }
+
+        .weather-stat strong { color: #286747; }
+        .weather-advice {
+            background: #fff6df;
+            color: #76551c;
+            border-left: 4px solid #edbd4f;
+        }
+
+        .step-number {
+            background: #eaf0e8;
+            color: #4f7057;
+        }
+        .step.active { color: #276342; }
+        .step.active .step-number {
+            background: linear-gradient(135deg, #2d8054, #69a95f);
+            color: white;
+            box-shadow: 0 4px 12px rgba(45,128,84,.25);
+        }
+
+        .step-content h3 { color: #286747; }
+        input, textarea {
+            background: #fffefa;
+            border-color: #dce5d8;
+        }
+        input:focus, textarea:focus {
+            border-color: #4b9b70;
+            box-shadow: 0 0 0 3px rgba(75,155,112,.13);
+        }
+
+        .next-btn, .submit-btn {
+            background: linear-gradient(100deg, #286b48, #4d9a61);
+            color: white;
+            box-shadow: 0 4px 12px rgba(40,107,72,.18);
+        }
+        .next-btn:hover, .submit-btn:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+        .prev-btn { background: #fff1d2; color: #76551c; }
+
+        .review-box {
+            background: linear-gradient(120deg, #eff7ed, #fff8e8);
+            border: 1px solid #e6ecd9;
+        }
+
+        .crop-card:hover, .weather-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 13px 28px rgba(42,73,48,.13);
+        }
+        .crop-image { background: #eaf2e4; }
+        .no-image {
+            background: linear-gradient(135deg, #e9f4e6, #fff1d5);
+        }
+        .crop-price { color: #c17b25 !important; }
+        .edit-btn {
+            background: #e8f4eb;
+            color: #276342;
+        }
+        .delete-btn {
+            background: #fff0ed;
+            color: #b33c32;
+        }
+        .empty {
+            background: linear-gradient(120deg, #ffffff, #f3f8ed);
+            border: 1px dashed #b8cfad;
+        }
+        footer {
+            background: linear-gradient(100deg, #173f35, #245b3d);
+            color: #f0f5e9;
+            border-top: 4px solid #e9bd55;
+        }
+
+        @media(max-width:800px) {
+            .sidebar {
+                border-right: 0;
+                border-bottom: 4px solid #f2bd4b;
+            }
+        }
+
+        /* PROFESSIONAL FARMCONNECT THEME - photo banner + balanced accent colours */
+        :root {
+            --fc-forest: #24483b;
+            --fc-deep: #172f2b;
+            --fc-ivory: #f6f5ef;
+            --fc-gold: #d7ad58;
+            --fc-terracotta: #c9785b;
+            --fc-sky: #6f9fb8;
+            --fc-ink: #263640;
+        }
+
+        body {
+            background: var(--fc-ivory);
+            color: var(--fc-ink);
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #294f43 0%, #172f2b 100%);
+            border-right: 1px solid rgba(215,173,88,.55);
+        }
+        .logo span { color: #e5c47d; }
+        .sidebar-subtitle { color: #d5e0d9; }
+        .nav-title { color: #e5c47d; }
+        .nav-link { color: #e8efeb; }
+        .nav-link:hover, .nav-link.active {
+            background: rgba(215,173,88,.18);
+            color: #ffe5a8;
+            box-shadow: inset 3px 0 0 #d7ad58;
+        }
+        .sidebar-bottom a {
+            background: #d7ad58;
+            color: #243b33;
+        }
+
+        header {
+            background: rgba(255,255,255,.96);
+            border-bottom: 1px solid #e8e5d9;
+        }
+        header h2, .section-title { color: var(--fc-forest); }
+        .language-select {
+            background: #fff;
+            border: 1px solid #d9ded8;
+            color: #33443e;
+        }
+
+        /* Real farmland landscape banner. The dark overlay keeps white text readable. */
+        .welcome {
+            min-height: 245px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 42px 40px;
+            background-image:
+                linear-gradient(90deg, rgba(19,43,37,.91) 0%, rgba(29,58,47,.76) 48%, rgba(29,58,47,.18) 100%),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85');
+            background-size: cover;
+            background-position: center 52%;
+            border: 1px solid rgba(255,255,255,.55);
+            box-shadow: 0 14px 32px rgba(32,57,46,.16);
+        }
+        .welcome h1 {
+            color: #fff;
+            max-width: 760px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.2);
+        }
+        .welcome p {
+            color: #f3f4ee;
+            max-width: 650px;
+        }
+        .welcome-icon {
+            color: #f0cf83;
+            filter: drop-shadow(0 3px 8px rgba(0,0,0,.28));
+        }
+
+        .card, .weather-card, .crop-card {
+            background: #fff;
+            border: 1px solid #e8e9e2;
+            box-shadow: 0 7px 22px rgba(38,54,64,.07);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .weather-card:nth-child(4n+1) { border-top: 4px solid #648d76; }
+        .weather-card:nth-child(4n+2) { border-top: 4px solid var(--fc-gold); }
+        .weather-card:nth-child(4n+3) { border-top: 4px solid var(--fc-sky); }
+        .weather-card:nth-child(4n+4) { border-top: 4px solid var(--fc-terracotta); }
+        .weather-location, .crop-info h3, .step-content h3 { color: var(--fc-forest); }
+
+        .weather-stat {
+            background: #eef4ef;
+            border: 1px solid #e1e9e2;
+        }
+        .weather-stat:nth-child(4n+2) { background: #fbf5e8; border-color: #eee1c2; }
+        .weather-stat:nth-child(4n+3) { background: #edf4f8; border-color: #dce8ef; }
+        .weather-stat:nth-child(4n+4) { background: #fbf0eb; border-color: #f0ded4; }
+        .weather-stat strong { color: var(--fc-forest); }
+        .weather-advice {
+            background: #fbf5e8;
+            color: #72592d;
+            border-left: 4px solid var(--fc-gold);
+        }
+
+        .step-number { background: #edf0eb; color: #52665c; }
+        .step.active { color: var(--fc-forest); }
+        .step.active .step-number {
+            background: var(--fc-forest);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(36,72,59,.2);
+        }
+        input, textarea {
+            background: #fff;
+            border-color: #dce2dc;
+            color: var(--fc-ink);
+        }
+        input:focus, textarea:focus {
+            border-color: var(--fc-sky);
+            box-shadow: 0 0 0 3px rgba(111,159,184,.15);
+        }
+        .next-btn, .submit-btn {
+            background: var(--fc-forest);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(36,72,59,.16);
+        }
+        .next-btn:hover, .submit-btn:hover { background: #315f4e; }
+        .prev-btn { background: #f5ead3; color: #70572c; }
+        .review-box {
+            background: linear-gradient(120deg, #eef4ef, #fbf5e8);
+            border: 1px solid #e5e8dd;
+        }
+        .crop-image { background: #edf2ed; }
+        .no-image { background: linear-gradient(135deg, #edf4f0, #f8f0df); }
+        .crop-price { color: #a96d35 !important; }
+        .edit-btn { background: #eaf1ec; color: #315f4e; }
+        .delete-btn { background: #fbefeb; color: #a94d3b; }
+        .empty {
+            background: #fff;
+            border: 1px dashed #cbd7ce;
+        }
+        footer {
+            background: #172f2b;
+            color: #e8efeb;
+            border-top: 3px solid var(--fc-gold);
+        }
+        .crop-card:hover, .weather-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 28px rgba(38,54,64,.12);
+        }
+
+        @media(max-width:800px) {
+            .sidebar { border-right: 0; border-bottom: 3px solid var(--fc-gold); }
+            .welcome {
+                min-height: 220px;
+                padding: 30px 22px;
+                background-position: center;
+            }
+            .welcome h1 { max-width: 78%; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">🌱 Farm<span>Connect</span></div>
+    <p class="sidebar-subtitle" data-i18n="tagline">Growing together, selling better.</p>
+
+    <p class="nav-title" data-i18n="menu">MAIN MENU</p>
+
+    <nav>
+        <a class="nav-link" href="{{ url_for('home') }}" data-i18n="home">🏠 Home</a>
+        <a class="nav-link active" href="#dashboard" data-i18n="dashboard">📊 Dashboard</a>
+        <a class="nav-link" href="#add-crop" data-i18n="add_crop">➕ Add Crop</a>
+        <a class="nav-link" href="#weather" data-i18n="weather">🌦️ Farm Weather</a>
+        <a class="nav-link" href="#my-crops" data-i18n="my_crops">🌾 My Crops</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a class="nav-link" href="{{ url_for('farmer_logout') }}" data-i18n="logout">🚪 Logout</a>
+    </div>
+
+</aside>
+
+<div class="main">
+
+    <header>
+        <h2 data-i18n="farmer_dashboard">Farmer Dashboard</h2>
+
+        <div class="header-controls">
+            <select id="languageSelect" class="language-select" aria-label="Choose language">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="te">తెలుగు</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+
+            <div class="header-user">
+                👤 <span data-i18n="welcome">Welcome,</span>
+                {{ session.get('farmer_name', 'Farmer') }}
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="welcome" id="dashboard">
+            <div class="welcome-icon">🌾</div>
+
+            <h1>
+                <span data-i18n="welcome">Welcome,</span>
+                {{ session.get('farmer_name', 'Farmer') }}!
+            </h1>
+
+            <p data-i18n="welcome_message">
+                Grow your business with FarmConnect.
+                Add your crops and connect directly with customers.
+            </p>
+        </section>
+
+        <!-- WEATHER -->
+        <section id="weather">
+
+            <h2 class="section-title" data-i18n="live_weather">🌦️ Live Farm Weather</h2>
+
+            {% set weather_data = weather_by_location|default({}) %}
+
+            {% if weather_data %}
+
+            <div class="weather-grid">
+
+                {% for location, weather in weather_data.items() %}
+
+                <div class="weather-card">
+
+                    <div class="weather-location">
+                        📍 {{ weather.location|default(location) }}
+                    </div>
+
+                    {% if weather.error %}
+
+                        <div class="weather-error">
+                            {{ weather.error }}
+                        </div>
+
+                    {% else %}
+
+                        <div class="weather-condition">
+                            🌤️ {{ weather.condition }}
+                        </div>
+
+                        <div class="weather-stats">
+
+                            <div class="weather-stat">
+                                <span data-i18n="temperature">🌡️ Temperature</span>
+                                <strong>{{ weather.temperature }} °C</strong>
+                            </div>
+
+                            <div class="weather-stat">
+                                <span data-i18n="humidity">💧 Humidity</span>
+                                <strong>{{ weather.humidity }} %</strong>
+                            </div>
+
+                            <div class="weather-stat">
+                                <span data-i18n="rainfall">🌧️ Rainfall</span>
+                                <strong>{{ weather.rainfall }} mm</strong>
+                            </div>
+
+                            <div class="weather-stat">
+                                <span data-i18n="wind">💨 Wind Speed</span>
+                                <strong>{{ weather.wind_speed }} km/h</strong>
+                            </div>
+
+                            <div class="weather-stat">
+                                <span data-i18n="rain_probability">☔ Rain Probability</span>
+                                <strong>
+                                    {% if weather.rain_probability is not none %}
+                                        {{ weather.rain_probability }} %
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </strong>
+                                <small data-i18n="next_six_hours">Next 6 hours</small>
+                            </div>
+
+                        </div>
+
+                        {% if weather.rain_probability is not none and weather.rain_probability >= 60 %}
+
+                            <div class="weather-advice">
+                                🌧️ <strong data-i18n="rain_alert">Rain Alert:</strong>
+                                <span data-i18n="rain_alert_message">
+                                    Rain is likely in the coming hours.
+                                    Consider protecting harvested crops and planning transportation carefully.
+                                </span>
+                            </div>
+
+                        {% elif weather.rain_probability is not none and weather.rain_probability >= 30 %}
+
+                            <div class="weather-advice">
+                                🌦️ <strong data-i18n="weather_notice">Weather Notice:</strong>
+                                <span data-i18n="weather_notice_message">
+                                    There is some chance of rain.
+                                    Monitor the forecast before harvesting.
+                                </span>
+                            </div>
+
+                        {% else %}
+
+                            <div class="weather-advice">
+                                🌱 <strong data-i18n="farm_update">Farm Update:</strong>
+                                <span data-i18n="farm_update_message">
+                                    No high rain probability is currently indicated for the next six hours.
+                                </span>
+                            </div>
+
+                        {% endif %}
+
+                        <div class="weather-time">
+                            <span data-i18n="last_observation">Last weather observation:</span>
+                            {{ weather.updated_at|default('Not available') }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <h3 data-i18n="no_locations">🌱 No farm locations available</h3>
+                    <p data-i18n="add_location_message">
+                        Add a crop with its farm location to see weather information here.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- ADD CROP -->
+        <section id="add-crop">
+
+            <h2 class="section-title" data-i18n="add_your_crop">➕ Add Your Crop</h2>
+
+            <section class="card">
+
+                <div class="steps">
+
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span data-i18n="crop_details">Crop Details</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span data-i18n="quantity">Quantity</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span data-i18n="location">Location</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <span data-i18n="photo">Photo</span>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <span data-i18n="review">Review</span>
+                    </div>
+
+                </div>
+
+                <form action="{{ url_for('add_crop') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="cropForm">
+
+                    <div class="step-content active">
+
+                        <h3 data-i18n="step1">🌱 Step 1: Crop Details</h3>
+
+                        <div class="form-group">
+                            <label data-i18n="crop_name">Crop Name *</label>
+                            <input type="text"
+                                   name="crop_name"
+                                   placeholder="Example: Apple, Wheat, Rice"
+                                   data-i18n-placeholder="crop_name_placeholder"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="crop_description">Crop Description</label>
+                            <textarea name="description"
+                                      placeholder="Describe your crop..."
+                                      data-i18n-placeholder="description_placeholder"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="step-content">
+
+                        <h3 data-i18n="step2">⚖️ Step 2: Quantity and Price</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label data-i18n="available_quantity">Available Quantity (kg) *</label>
+                                <input type="number"
+                                       name="quantity"
+                                       min="0.01"
+                                       step="any"
+                                       placeholder="Example: 200"
+                                       data-i18n-placeholder="quantity_placeholder"
+                                       required>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="price_per_kg">Price per kg (₹) *</label>
+                                <input type="number"
+                                       name="price"
+                                       min="0.01"
+                                       step="any"
+                                       placeholder="Example: 50"
+                                       data-i18n-placeholder="price_placeholder"
+                                       required>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="step-content">
+
+                        <h3 data-i18n="step3">📍 Step 3: Location and Harvest Date</h3>
+
+                        <div class="form-group">
+                            <label data-i18n="farm_location">Farm Location *</label>
+                            <input type="text"
+                                   name="location"
+                                   placeholder="Example: Devanahalli, Bengaluru"
+                                   data-i18n-placeholder="location_placeholder"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="harvest_date">Expected Harvest Date *</label>
+                            <input type="date"
+                                   name="expected_harvest_date"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="step-content">
+
+                        <h3 data-i18n="step4">📸 Step 4: Upload Crop Photo</h3>
+
+                        <div class="form-group">
+                            <label data-i18n="select_image">Select Crop Image</label>
+                            <input type="file"
+                                   name="image"
+                                   accept=".jpg,.jpeg,.png,.webp,image/*">
+                        </div>
+
+                        <p style="color:#718174;font-size:14px;"
+                           data-i18n="supported_formats">
+                            Supported formats: JPG, JPEG, PNG and WEBP.
+                        </p>
+
+                    </div>
+
+                    <div class="step-content">
+
+                        <h3 data-i18n="step5">✅ Step 5: Review Your Crop</h3>
+
+                        <div class="review-box">
+
+                            <p data-i18n="review_ready">
+                                Your crop details are ready to be submitted.
+                            </p>
+
+                            <p data-i18n="review_check">
+                                Please check all information before clicking Add Crop.
+                            </p>
+
+                            <p data-i18n="review_saved">
+                                Your crop will be saved in your FarmConnect database.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="navigation">
+
+                        <button type="button"
+                                class="prev-btn"
+                                id="prevBtn"
+                                onclick="changeStep(-1)"
+                                style="visibility:hidden;"
+                                data-i18n="previous">
+                            ← Previous
+                        </button>
+
+                        <button type="button"
+                                class="next-btn"
+                                id="nextBtn"
+                                onclick="changeStep(1)"
+                                data-i18n="next">
+                            Next →
+                        </button>
+
+                        <button type="submit"
+                                class="submit-btn"
+                                id="submitBtn"
+                                style="display:none;"
+                                data-i18n="submit_crop">
+                            Add Crop ✓
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+        <!-- MY CROPS -->
+        <section id="my-crops">
+
+            <h2 class="section-title" data-i18n="my_crops">🌾 My Crops</h2>
+
+            {% if crops %}
+
+            <div class="crop-grid">
+
+                {% for crop in crops %}
+
+                <div class="crop-card">
+
+                    {% if crop['image'] %}
+
+                        <img class="crop-image"
+                             src="{{ url_for('static', filename='uploads/' + crop['image']) }}"
+                             alt="{{ crop['crop_name'] }}">
+
+                    {% else %}
+
+                        <div class="no-image">🌿</div>
+
+                    {% endif %}
+
+                    <div class="crop-info">
+
+                        <h3>{{ crop['crop_name'] }}</h3>
+
+                        {% if crop['description'] %}
+                            <p>{{ crop['description'] }}</p>
+                        {% endif %}
+
+                        <p>
+                            <span data-i18n="quantity_label">⚖️ Quantity:</span>
+                            {{ crop['quantity'] }} kg
+                        </p>
+
+                        <p class="crop-price">
+                            ₹{{ crop['price'] }} / kg
+                        </p>
+
+                        <p>
+                            <span data-i18n="location_label">📍 Location:</span>
+                            {{ crop['location'] }}
+                        </p>
+
+                        <p>
+                            <span data-i18n="expected_harvest">📅 Expected Harvest:</span>
+                            {{ crop['expected_harvest_date'] or 'Not specified' }}
+                        </p>
+
+                        {% set crop_weather = weather_data.get(crop['location'], {}) %}
+
+                        {% if crop_weather and not crop_weather.error
+                              and crop_weather.rain_probability is not none
+                              and crop_weather.rain_probability >= 60 %}
+
+                            <div class="weather-advice">
+                                🌧️ <strong data-i18n="possible_impact">Possible weather impact:</strong>
+                                <span data-i18n="impact_message">
+                                    Rain may affect harvesting or transportation.
+                                    If this affects your costs, you can explain
+                                    the reason for your price to customers.
+                                </span>
+                            </div>
+
+                        {% endif %}
+
+                        <div class="crop-actions">
+
+                            <a class="edit-btn"
+                               href="{{ url_for('edit_crop', crop_id=crop['id']) }}"
+                               data-i18n="edit">
+                                ✏️ Edit
+                            </a>
+
+                            <form action="{{ url_for('delete_crop', crop_id=crop['id']) }}"
+                                  method="POST"
+                                  onsubmit="return confirmDelete();">
+
+                                <button type="submit"
+                                        class="delete-btn"
+                                        data-i18n="delete">
+                                    🗑 Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <h3 data-i18n="no_crops">No crops added yet 🌱</h3>
+                    <p data-i18n="first_crop">Add your first crop using the form above.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p data-i18n="footer">
+            © 2026 FarmConnect | Connecting Farmers Directly to Customers 🌱
+        </p>
+    </footer>
+
+</div>
+
+<script>
+    // FIVE-LANGUAGE TRANSLATIONS
+
+    const translations = {
+        en: {
+            tagline: "Growing together, selling better.",
+            menu: "MAIN MENU",
+            home: "🏠 Home",
+            dashboard: "📊 Dashboard",
+            add_crop: "➕ Add Crop",
+            weather: "🌦️ Farm Weather",
+            my_crops: "🌾 My Crops",
+            logout: "🚪 Logout",
+            farmer_dashboard: "Farmer Dashboard",
+            welcome: "Welcome,",
+            welcome_message: "Grow your business with FarmConnect. Add your crops and connect directly with customers.",
+            live_weather: "🌦️ Live Farm Weather",
+            temperature: "🌡️ Temperature",
+            humidity: "💧 Humidity",
+            rainfall: "🌧️ Rainfall",
+            wind: "💨 Wind Speed",
+            rain_probability: "☔ Rain Probability",
+            next_six_hours: "Next 6 hours",
+            rain_alert: "Rain Alert:",
+            rain_alert_message: "Rain is likely in the coming hours. Consider protecting harvested crops and planning transportation carefully.",
+            weather_notice: "Weather Notice:",
+            weather_notice_message: "There is some chance of rain. Monitor the forecast before harvesting.",
+            farm_update: "Farm Update:",
+            farm_update_message: "No high rain probability is currently indicated for the next six hours.",
+            last_observation: "Last weather observation:",
+            no_locations: "🌱 No farm locations available",
+            add_location_message: "Add a crop with its farm location to see weather information here.",
+            add_your_crop: "➕ Add Your Crop",
+            crop_details: "Crop Details",
+            quantity: "Quantity",
+            location: "Location",
+            photo: "Photo",
+            review: "Review",
+            step1: "🌱 Step 1: Crop Details",
+            step2: "⚖️ Step 2: Quantity and Price",
+            step3: "📍 Step 3: Location and Harvest Date",
+            step4: "📸 Step 4: Upload Crop Photo",
+            step5: "✅ Step 5: Review Your Crop",
+            crop_name: "Crop Name *",
+            crop_description: "Crop Description",
+            available_quantity: "Available Quantity (kg) *",
+            price_per_kg: "Price per kg (₹) *",
+            farm_location: "Farm Location *",
+            harvest_date: "Expected Harvest Date *",
+            select_image: "Select Crop Image",
+            supported_formats: "Supported formats: JPG, JPEG, PNG and WEBP.",
+            review_ready: "Your crop details are ready to be submitted.",
+            review_check: "Please check all information before clicking Add Crop.",
+            review_saved: "Your crop will be saved in your FarmConnect database.",
+            previous: "← Previous",
+            next: "Next →",
+            submit_crop: "Add Crop ✓",
+            quantity_label: "⚖️ Quantity:",
+            location_label: "📍 Location:",
+            expected_harvest: "📅 Expected Harvest:",
+            possible_impact: "Possible weather impact:",
+            impact_message: "Rain may affect harvesting or transportation. If this affects your costs, you can explain the reason for your price to customers.",
+            edit: "✏️ Edit",
+            delete: "🗑 Delete",
+            no_crops: "No crops added yet 🌱",
+            first_crop: "Add your first crop using the form above.",
+            footer: "© 2026 FarmConnect | Connecting Farmers Directly to Customers 🌱",
+            crop_name_placeholder: "Example: Apple, Wheat, Rice",
+            description_placeholder: "Describe your crop...",
+            quantity_placeholder: "Example: 200",
+            price_placeholder: "Example: 50",
+            location_placeholder: "Example: Devanahalli, Bengaluru",
+            delete_confirm: "Are you sure you want to delete this crop?"
+        },
+
+        kn: {
+            tagline: "ಒಟ್ಟಾಗಿ ಬೆಳೆಯೋಣ, ಉತ್ತಮವಾಗಿ ಮಾರಾಟ ಮಾಡೋಣ.",
+            menu: "ಮುಖ್ಯ ಮೆನು",
+            home: "🏠 ಮುಖಪುಟ",
+            dashboard: "📊 ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+            add_crop: "➕ ಬೆಳೆ ಸೇರಿಸಿ",
+            weather: "🌦️ ಕೃಷಿ ಹವಾಮಾನ",
+            my_crops: "🌾 ನನ್ನ ಬೆಳೆಗಳು",
+            logout: "🚪 ಲಾಗ್ ಔಟ್",
+            farmer_dashboard: "ರೈತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+            welcome: "ಸ್ವಾಗತ,",
+            welcome_message: "FarmConnect ಮೂಲಕ ನಿಮ್ಮ ವ್ಯಾಪಾರವನ್ನು ಬೆಳೆಸಿಕೊಳ್ಳಿ. ನಿಮ್ಮ ಬೆಳೆಗಳನ್ನು ಸೇರಿಸಿ ಮತ್ತು ಗ್ರಾಹಕರೊಂದಿಗೆ ನೇರವಾಗಿ ಸಂಪರ್ಕ ಸಾಧಿಸಿ.",
+            live_weather: "🌦️ ನೇರ ಕೃಷಿ ಹವಾಮಾನ",
+            temperature: "🌡️ ತಾಪಮಾನ",
+            humidity: "💧 ತೇವಾಂಶ",
+            rainfall: "🌧️ ಮಳೆ",
+            wind: "💨 ಗಾಳಿಯ ವೇಗ",
+            rain_probability: "☔ ಮಳೆಯ ಸಾಧ್ಯತೆ",
+            next_six_hours: "ಮುಂದಿನ 6 ಗಂಟೆಗಳು",
+            rain_alert: "ಮಳೆ ಎಚ್ಚರಿಕೆ:",
+            rain_alert_message: "ಮುಂದಿನ ಗಂಟೆಗಳಲ್ಲಿ ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆಯಿದೆ. ಕೊಯ್ಲು ಮಾಡಿದ ಬೆಳೆಗಳನ್ನು ರಕ್ಷಿಸಿ ಮತ್ತು ಸಾಗಣೆಯನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಯೋಜಿಸಿ.",
+            weather_notice: "ಹವಾಮಾನ ಸೂಚನೆ:",
+            weather_notice_message: "ಮಳೆಯಾಗುವ ಸಾಧ್ಯತೆ ಇದೆ. ಕೊಯ್ಲು ಮಾಡುವ ಮೊದಲು ಹವಾಮಾನ ಮುನ್ಸೂಚನೆಯನ್ನು ಗಮನಿಸಿ.",
+            farm_update: "ಕೃಷಿ ಮಾಹಿತಿ:",
+            farm_update_message: "ಮುಂದಿನ ಆರು ಗಂಟೆಗಳಲ್ಲಿ ಹೆಚ್ಚಿನ ಮಳೆಯ ಸಾಧ್ಯತೆ ಕಂಡುಬರುತ್ತಿಲ್ಲ.",
+            last_observation: "ಕೊನೆಯ ಹವಾಮಾನ ಮಾಹಿತಿ:",
+            no_locations: "🌱 ಯಾವುದೇ ಕೃಷಿ ಸ್ಥಳಗಳು ಲಭ್ಯವಿಲ್ಲ",
+            add_location_message: "ಹವಾಮಾನ ಮಾಹಿತಿ ನೋಡಲು ಕೃಷಿ ಸ್ಥಳದೊಂದಿಗೆ ಬೆಳೆಯನ್ನು ಸೇರಿಸಿ.",
+            add_your_crop: "➕ ನಿಮ್ಮ ಬೆಳೆ ಸೇರಿಸಿ",
+            crop_details: "ಬೆಳೆ ವಿವರಗಳು",
+            quantity: "ಪ್ರಮಾಣ",
+            location: "ಸ್ಥಳ",
+            photo: "ಫೋಟೋ",
+            review: "ಪರಿಶೀಲನೆ",
+            step1: "🌱 ಹಂತ 1: ಬೆಳೆ ವಿವರಗಳು",
+            step2: "⚖️ ಹಂತ 2: ಪ್ರಮಾಣ ಮತ್ತು ಬೆಲೆ",
+            step3: "📍 ಹಂತ 3: ಸ್ಥಳ ಮತ್ತು ಕೊಯ್ಲು ದಿನಾಂಕ",
+            step4: "📸 ಹಂತ 4: ಬೆಳೆ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+            step5: "✅ ಹಂತ 5: ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಪರಿಶೀಲಿಸಿ",
+            crop_name: "ಬೆಳೆ ಹೆಸರು *",
+            crop_description: "ಬೆಳೆ ವಿವರಣೆ",
+            available_quantity: "ಲಭ್ಯವಿರುವ ಪ್ರಮಾಣ (ಕೆ.ಜಿ.) *",
+            price_per_kg: "ಪ್ರತಿ ಕೆ.ಜಿ. ಬೆಲೆ (₹) *",
+            farm_location: "ಕೃಷಿ ಸ್ಥಳ *",
+            harvest_date: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು ದಿನಾಂಕ *",
+            select_image: "ಬೆಳೆ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            supported_formats: "ಬೆಂಬಲಿತ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳು: JPG, JPEG, PNG ಮತ್ತು WEBP.",
+            review_ready: "ನಿಮ್ಮ ಬೆಳೆ ವಿವರಗಳು ಸಲ್ಲಿಸಲು ಸಿದ್ಧವಾಗಿವೆ.",
+            review_check: "ಬೆಳೆ ಸೇರಿಸಿ ಕ್ಲಿಕ್ ಮಾಡುವ ಮೊದಲು ಎಲ್ಲಾ ಮಾಹಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+            review_saved: "ನಿಮ್ಮ ಬೆಳೆ FarmConnect ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.",
+            previous: "← ಹಿಂದಿನದು",
+            next: "ಮುಂದೆ →",
+            submit_crop: "ಬೆಳೆ ಸೇರಿಸಿ ✓",
+            quantity_label: "⚖️ ಪ್ರಮಾಣ:",
+            location_label: "📍 ಸ್ಥಳ:",
+            expected_harvest: "📅 ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು:",
+            possible_impact: "ಸಂಭವನೀಯ ಹವಾಮಾನ ಪರಿಣಾಮ:",
+            impact_message: "ಮಳೆಯು ಕೊಯ್ಲು ಅಥವಾ ಸಾಗಣೆಯ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರಬಹುದು. ಇದರಿಂದ ನಿಮ್ಮ ವೆಚ್ಚ ಹೆಚ್ಚಾದರೆ, ಗ್ರಾಹಕರಿಗೆ ಬೆಲೆಯ ಕಾರಣವನ್ನು ವಿವರಿಸಬಹುದು.",
+            edit: "✏️ ಸಂಪಾದಿಸಿ",
+            delete: "🗑 ಅಳಿಸಿ",
+            no_crops: "ಇನ್ನೂ ಯಾವುದೇ ಬೆಳೆಗಳನ್ನು ಸೇರಿಸಿಲ್ಲ 🌱",
+            first_crop: "ಮೇಲಿನ ಫಾರ್ಮ್ ಬಳಸಿ ನಿಮ್ಮ ಮೊದಲ ಬೆಳೆಯನ್ನು ಸೇರಿಸಿ.",
+            footer: "© 2026 FarmConnect | ರೈತರನ್ನು ನೇರವಾಗಿ ಗ್ರಾಹಕರೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುವುದು 🌱",
+            crop_name_placeholder: "ಉದಾಹರಣೆ: ಸೇಬು, ಗೋಧಿ, ಅಕ್ಕಿ",
+            description_placeholder: "ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ವಿವರಿಸಿ...",
+            quantity_placeholder: "ಉದಾಹರಣೆ: 200",
+            price_placeholder: "ಉದಾಹರಣೆ: 50",
+            location_placeholder: "ಉದಾಹರಣೆ: ದೇವನಹಳ್ಳಿ, ಬೆಂಗಳೂರು",
+            delete_confirm: "ಈ ಬೆಳೆಯನ್ನು ಅಳಿಸಲು ನೀವು ಖಚಿತವಾಗಿದ್ದೀರಾ?"
+        },
+
+        te: {
+            tagline: "కలిసి ఎదుగుదాం, మెరుగ్గా అమ్ముదాం.",
+            menu: "ప్రధాన మెను",
+            home: "🏠 హోమ్",
+            dashboard: "📊 డాష్‌బోర్డ్",
+            add_crop: "➕ పంటను జోడించండి",
+            weather: "🌦️ వ్యవసాయ వాతావరణం",
+            my_crops: "🌾 నా పంటలు",
+            logout: "🚪 లాగ్ అవుట్",
+            farmer_dashboard: "రైతు డాష్‌బోర్డ్",
+            welcome: "స్వాగతం,",
+            welcome_message: "FarmConnect ద్వారా మీ వ్యాపారాన్ని అభివృద్ధి చేసుకోండి. మీ పంటలను జోడించి వినియోగదారులతో నేరుగా కనెక్ట్ అవ్వండి.",
+            live_weather: "🌦️ ప్రత్యక్ష వ్యవసాయ వాతావరణం",
+            temperature: "🌡️ ఉష్ణోగ్రత",
+            humidity: "💧 తేమ",
+            rainfall: "🌧️ వర్షపాతం",
+            wind: "💨 గాలి వేగం",
+            rain_probability: "☔ వర్షం పడే అవకాశం",
+            next_six_hours: "తదుపరి 6 గంటలు",
+            rain_alert: "వర్ష హెచ్చరిక:",
+            rain_alert_message: "రాబోయే గంటల్లో వర్షం పడే అవకాశం ఉంది. కోసిన పంటలను రక్షించి రవాణాను జాగ్రత్తగా ప్లాన్ చేయండి.",
+            weather_notice: "వాతావరణ సమాచారం:",
+            weather_notice_message: "వర్షం పడే అవకాశం ఉంది. కోతకు ముందు వాతావరణ సూచనను గమనించండి.",
+            farm_update: "వ్యవసాయ సమాచారం:",
+            farm_update_message: "తదుపరి ఆరు గంటల్లో అధిక వర్షం పడే అవకాశం కనిపించడం లేదు.",
+            last_observation: "చివరి వాతావరణ పరిశీలన:",
+            no_locations: "🌱 వ్యవసాయ స్థలాలు అందుబాటులో లేవు",
+            add_location_message: "వాతావరణ సమాచారం చూడటానికి వ్యవసాయ స్థలంతో పంటను జోడించండి.",
+            add_your_crop: "➕ మీ పంటను జోడించండి",
+            crop_details: "పంట వివరాలు",
+            quantity: "పరిమాణం",
+            location: "స్థలం",
+            photo: "ఫోటో",
+            review: "సమీక్ష",
+            step1: "🌱 దశ 1: పంట వివరాలు",
+            step2: "⚖️ దశ 2: పరిమాణం మరియు ధర",
+            step3: "📍 దశ 3: స్థలం మరియు కోత తేదీ",
+            step4: "📸 దశ 4: పంట ఫోటోను అప్‌లోడ్ చేయండి",
+            step5: "✅ దశ 5: మీ పంటను సమీక్షించండి",
+            crop_name: "పంట పేరు *",
+            crop_description: "పంట వివరణ",
+            available_quantity: "అందుబాటులో ఉన్న పరిమాణం (కిలోలు) *",
+            price_per_kg: "కిలో ధర (₹) *",
+            farm_location: "వ్యవసాయ స్థలం *",
+            harvest_date: "అంచనా కోత తేదీ *",
+            select_image: "పంట చిత్రాన్ని ఎంచుకోండి",
+            supported_formats: "మద్దతు ఉన్న ఫార్మాట్‌లు: JPG, JPEG, PNG మరియు WEBP.",
+            review_ready: "మీ పంట వివరాలు సమర్పించడానికి సిద్ధంగా ఉన్నాయి.",
+            review_check: "పంటను జోడించు క్లిక్ చేసే ముందు వివరాలను తనిఖీ చేయండి.",
+            review_saved: "మీ పంట FarmConnect డేటాబేస్‌లో సేవ్ చేయబడుతుంది.",
+            previous: "← మునుపటి",
+            next: "తదుపరి →",
+            submit_crop: "పంటను జోడించండి ✓",
+            quantity_label: "⚖️ పరిమాణం:",
+            location_label: "📍 స్థలం:",
+            expected_harvest: "📅 అంచనా కోత:",
+            possible_impact: "వాతావరణ ప్రభావం:",
+            impact_message: "వర్షం కోత లేదా రవాణాపై ప్రభావం చూపవచ్చు. దీనివల్ల మీ ఖర్చులు పెరిగితే, ధరకు గల కారణాన్ని వినియోగదారులకు వివరించవచ్చు.",
+            edit: "✏️ సవరించండి",
+            delete: "🗑 తొలగించండి",
+            no_crops: "ఇంకా పంటలు జోడించలేదు 🌱",
+            first_crop: "పై ఫారమ్ ఉపయోగించి మీ మొదటి పంటను జోడించండి.",
+            footer: "© 2026 FarmConnect | రైతులను నేరుగా వినియోగదారులతో కలుపుతుంది 🌱",
+            crop_name_placeholder: "ఉదాహరణ: ఆపిల్, గోధుమ, బియ్యం",
+            description_placeholder: "మీ పంటను వివరించండి...",
+            quantity_placeholder: "ఉదాహరణ: 200",
+            price_placeholder: "ఉదాహరణ: 50",
+            location_placeholder: "ఉదాహరణ: దేవనహళ్లి, బెంగళూరు",
+            delete_confirm: "మీరు ఈ పంటను తొలగించాలనుకుంటున్నారా?"
+        },
+
+        ta: {
+            tagline: "ஒன்றாக வளர்வோம், சிறப்பாக விற்பனை செய்வோம்.",
+            menu: "முதன்மை மெனு",
+            home: "🏠 முகப்பு",
+            dashboard: "📊 டாஷ்போர்டு",
+            add_crop: "➕ பயிரைச் சேர்க்கவும்",
+            weather: "🌦️ பண்ணை வானிலை",
+            my_crops: "🌾 எனது பயிர்கள்",
+            logout: "🚪 வெளியேறு",
+            farmer_dashboard: "விவசாயி டாஷ்போர்டு",
+            welcome: "வரவேற்கிறோம்,",
+            welcome_message: "FarmConnect மூலம் உங்கள் வணிகத்தை வளர்த்துக் கொள்ளுங்கள். பயிர்களைச் சேர்த்து வாடிக்கையாளர்களுடன் நேரடியாக இணையுங்கள்.",
+            live_weather: "🌦️ நேரடி பண்ணை வானிலை",
+            temperature: "🌡️ வெப்பநிலை",
+            humidity: "💧 ஈரப்பதம்",
+            rainfall: "🌧️ மழைப்பொழிவு",
+            wind: "💨 காற்றின் வேகம்",
+            rain_probability: "☔ மழைக்கான வாய்ப்பு",
+            next_six_hours: "அடுத்த 6 மணி நேரம்",
+            rain_alert: "மழை எச்சரிக்கை:",
+            rain_alert_message: "அடுத்த சில மணி நேரங்களில் மழை பெய்ய வாய்ப்புள்ளது. அறுவடை செய்யப்பட்ட பயிர்களைப் பாதுகாத்து போக்குவரத்தைத் திட்டமிடுங்கள்.",
+            weather_notice: "வானிலை அறிவிப்பு:",
+            weather_notice_message: "மழை பெய்ய வாய்ப்பு உள்ளது. அறுவடைக்கு முன் வானிலை முன்னறிவிப்பைக் கவனிக்கவும்.",
+            farm_update: "பண்ணை அறிவிப்பு:",
+            farm_update_message: "அடுத்த ஆறு மணி நேரத்திற்கு அதிக மழை வாய்ப்பு தற்போது இல்லை.",
+            last_observation: "கடைசி வானிலை பதிவு:",
+            no_locations: "🌱 பண்ணை இடங்கள் இல்லை",
+            add_location_message: "வானிலைத் தகவலைப் பார்க்க பண்ணை இடத்துடன் பயிரைச் சேர்க்கவும்.",
+            add_your_crop: "➕ உங்கள் பயிரைச் சேர்க்கவும்",
+            crop_details: "பயிர் விவரங்கள்",
+            quantity: "அளவு",
+            location: "இடம்",
+            photo: "புகைப்படம்",
+            review: "சரிபார்ப்பு",
+            step1: "🌱 படி 1: பயிர் விவரங்கள்",
+            step2: "⚖️ படி 2: அளவு மற்றும் விலை",
+            step3: "📍 படி 3: இடம் மற்றும் அறுவடை தேதி",
+            step4: "📸 படி 4: பயிர் புகைப்படத்தைப் பதிவேற்றவும்",
+            step5: "✅ படி 5: பயிரைச் சரிபார்க்கவும்",
+            crop_name: "பயிரின் பெயர் *",
+            crop_description: "பயிர் விளக்கம்",
+            available_quantity: "கிடைக்கும் அளவு (கிலோ) *",
+            price_per_kg: "ஒரு கிலோ விலை (₹) *",
+            farm_location: "பண்ணை இடம் *",
+            harvest_date: "எதிர்பார்க்கப்படும் அறுவடை தேதி *",
+            select_image: "பயிர் படத்தைத் தேர்ந்தெடுக்கவும்",
+            supported_formats: "ஆதரிக்கப்படும் வடிவங்கள்: JPG, JPEG, PNG மற்றும் WEBP.",
+            review_ready: "உங்கள் பயிர் விவரங்கள் சமர்ப்பிக்கத் தயாராக உள்ளன.",
+            review_check: "பயிரைச் சேர்க்கவும் என்பதை அழுத்துவதற்கு முன் விவரங்களைச் சரிபார்க்கவும்.",
+            review_saved: "உங்கள் பயிர் FarmConnect தரவுத்தளத்தில் சேமிக்கப்படும்.",
+            previous: "← முந்தையது",
+            next: "அடுத்து →",
+            submit_crop: "பயிரைச் சேர்க்கவும் ✓",
+            quantity_label: "⚖️ அளவு:",
+            location_label: "📍 இடம்:",
+            expected_harvest: "📅 எதிர்பார்க்கப்படும் அறுவடை:",
+            possible_impact: "சாத்தியமான வானிலை தாக்கம்:",
+            impact_message: "மழை அறுவடை அல்லது போக்குவரத்தைப் பாதிக்கலாம். இதனால் உங்கள் செலவு அதிகரித்தால், விலைக்கான காரணத்தை வாடிக்கையாளர்களுக்கு விளக்கலாம்.",
+            edit: "✏️ திருத்து",
+            delete: "🗑 நீக்கு",
+            no_crops: "இன்னும் பயிர்கள் சேர்க்கப்படவில்லை 🌱",
+            first_crop: "மேலே உள்ள படிவத்தைப் பயன்படுத்தி முதல் பயிரைச் சேர்க்கவும்.",
+            footer: "© 2026 FarmConnect | விவசாயிகளை நேரடியாக வாடிக்கையாளர்களுடன் இணைக்கிறது 🌱",
+            crop_name_placeholder: "எடுத்துக்காட்டு: ஆப்பிள், கோதுமை, அரிசி",
+            description_placeholder: "உங்கள் பயிரை விவரிக்கவும்...",
+            quantity_placeholder: "எடுத்துக்காட்டு: 200",
+            price_placeholder: "எடுத்துக்காட்டு: 50",
+            location_placeholder: "எடுத்துக்காட்டு: தேவனஹள்ளி, பெங்களூரு",
+            delete_confirm: "இந்தப் பயிரை நீக்க விரும்புகிறீர்களா?"
+        },
+
+        hi: {
+            tagline: "साथ बढ़ें, बेहतर बेचें।",
+            menu: "मुख्य मेनू",
+            home: "🏠 होम",
+            dashboard: "📊 डैशबोर्ड",
+            add_crop: "➕ फसल जोड़ें",
+            weather: "🌦️ खेत का मौसम",
+            my_crops: "🌾 मेरी फसलें",
+            logout: "🚪 लॉग आउट",
+            farmer_dashboard: "किसान डैशबोर्ड",
+            welcome: "स्वागत है,",
+            welcome_message: "FarmConnect के साथ अपना व्यवसाय बढ़ाएँ। अपनी फसलें जोड़ें और ग्राहकों से सीधे जुड़ें।",
+            live_weather: "🌦️ खेत का लाइव मौसम",
+            temperature: "🌡️ तापमान",
+            humidity: "💧 नमी",
+            rainfall: "🌧️ वर्षा",
+            wind: "💨 हवा की गति",
+            rain_probability: "☔ बारिश की संभावना",
+            next_six_hours: "अगले 6 घंटे",
+            rain_alert: "बारिश की चेतावनी:",
+            rain_alert_message: "आने वाले घंटों में बारिश होने की संभावना है। कटी हुई फसलों की सुरक्षा करें और परिवहन की योजना सावधानी से बनाएँ।",
+            weather_notice: "मौसम सूचना:",
+            weather_notice_message: "बारिश की कुछ संभावना है। कटाई से पहले मौसम का पूर्वानुमान देखें।",
+            farm_update: "खेत की जानकारी:",
+            farm_update_message: "अगले छह घंटों में अधिक बारिश की संभावना नहीं दिखाई दे रही है।",
+            last_observation: "अंतिम मौसम जानकारी:",
+            no_locations: "🌱 खेत का कोई स्थान उपलब्ध नहीं है",
+            add_location_message: "मौसम की जानकारी देखने के लिए खेत के स्थान के साथ फसल जोड़ें।",
+            add_your_crop: "➕ अपनी फसल जोड़ें",
+            crop_details: "फसल का विवरण",
+            quantity: "मात्रा",
+            location: "स्थान",
+            photo: "फोटो",
+            review: "जाँच करें",
+            step1: "🌱 चरण 1: फसल का विवरण",
+            step2: "⚖️ चरण 2: मात्रा और कीमत",
+            step3: "📍 चरण 3: स्थान और कटाई की तारीख",
+            step4: "📸 चरण 4: फसल की फोटो अपलोड करें",
+            step5: "✅ चरण 5: अपनी फसल की जाँच करें",
+            crop_name: "फसल का नाम *",
+            crop_description: "फसल का विवरण",
+            available_quantity: "उपलब्ध मात्रा (किलो) *",
+            price_per_kg: "प्रति किलो कीमत (₹) *",
+            farm_location: "खेत का स्थान *",
+            harvest_date: "अनुमानित कटाई की तारीख *",
+            select_image: "फसल की तस्वीर चुनें",
+            supported_formats: "समर्थित फॉर्मेट: JPG, JPEG, PNG और WEBP.",
+            review_ready: "आपकी फसल का विवरण जमा करने के लिए तैयार है।",
+            review_check: "फसल जोड़ें पर क्लिक करने से पहले सभी जानकारी जाँचें।",
+            review_saved: "आपकी फसल FarmConnect डेटाबेस में सेव होगी।",
+            previous: "← पिछला",
+            next: "अगला →",
+            submit_crop: "फसल जोड़ें ✓",
+            quantity_label: "⚖️ मात्रा:",
+            location_label: "📍 स्थान:",
+            expected_harvest: "📅 अनुमानित कटाई:",
+            possible_impact: "मौसम का संभावित प्रभाव:",
+            impact_message: "बारिश से कटाई या परिवहन प्रभावित हो सकता है। यदि इससे आपकी लागत बढ़ती है, तो आप ग्राहकों को कीमत का कारण समझा सकते हैं।",
+            edit: "✏️ संपादित करें",
+            delete: "🗑 हटाएँ",
+            no_crops: "अभी तक कोई फसल नहीं जोड़ी गई 🌱",
+            first_crop: "ऊपर दिए गए फॉर्म से अपनी पहली फसल जोड़ें।",
+            footer: "© 2026 FarmConnect | किसानों को सीधे ग्राहकों से जोड़ना 🌱",
+            crop_name_placeholder: "उदाहरण: सेब, गेहूँ, चावल",
+            description_placeholder: "अपनी फसल का वर्णन करें...",
+            quantity_placeholder: "उदाहरण: 200",
+            price_placeholder: "उदाहरण: 50",
+            location_placeholder: "उदाहरण: देवनहल्ली, बेंगलुरु",
+            delete_confirm: "क्या आप इस फसल को हटाना चाहते हैं?"
+        }
+    };
+
+    // Keep the original English text so users can switch languages
+    // without refreshing the page.
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.dataset.originalText = element.textContent;
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.dataset.originalPlaceholder = element.placeholder;
+    });
+
+    function changeDashboardLanguage(language) {
+        const dictionary = translations[language] || translations.en;
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const key = element.dataset.i18n;
+            if (language === "en") {
+                element.textContent = element.dataset.originalText;
+            } else if (dictionary[key] !== undefined) {
+                element.textContent = dictionary[key];
+            }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            const key = element.dataset.i18nPlaceholder;
+            if (language === "en") {
+                element.placeholder = element.dataset.originalPlaceholder;
+            } else if (dictionary[key] !== undefined) {
+                element.placeholder = dictionary[key];
+            }
+        });
+
+        document.documentElement.lang = language;
+
+        const titles = {
+            en: "FarmConnect - Farmer Dashboard",
+            kn: "FarmConnect - ರೈತರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+            te: "FarmConnect - రైతు డాష్‌బోర్డ్",
+            ta: "FarmConnect - விவசாயி டாஷ்போர்டு",
+            hi: "FarmConnect - किसान डैशबोर्ड"
+        };
+
+        document.title = titles[language] || titles.en;
+
+        localStorage.setItem("farmconnect_language", language);
+    }
+
+    const languageSelect = document.getElementById("languageSelect");
+
+    const savedLanguage =
+        localStorage.getItem("farmconnect_language") || "en";
+
+    languageSelect.value = savedLanguage;
+    changeDashboardLanguage(savedLanguage);
+
+    languageSelect.addEventListener("change", function() {
+        changeDashboardLanguage(this.value);
+    });
+
+    // Crop wizard
+    let currentStep = 0;
+
+    const stepContents = document.querySelectorAll(".step-content");
+    const stepIndicators = document.querySelectorAll(".step");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showStep(index) {
+        stepContents.forEach((content, i) => {
+            content.classList.toggle("active", i === index);
+        });
+
+        stepIndicators.forEach((step, i) => {
+            step.classList.toggle("active", i <= index);
+        });
+
+        prevBtn.style.visibility = index === 0 ? "hidden" : "visible";
+
+        if (index === stepContents.length - 1) {
+            nextBtn.style.display = "none";
+            submitBtn.style.display = "inline-block";
+        } else {
+            nextBtn.style.display = "inline-block";
+            submitBtn.style.display = "none";
+        }
+
+        currentStep = index;
+    }
+
+    function changeStep(direction) {
+        if (direction === 1) {
+            const fields =
+                stepContents[currentStep].querySelectorAll("input, textarea");
+
+            for (const field of fields) {
+                if (!field.checkValidity()) {
+                    field.reportValidity();
+                    return;
+                }
+            }
+        }
+
+        const nextStep = currentStep + direction;
+
+        if (nextStep >= 0 && nextStep < stepContents.length) {
+            showStep(nextStep);
+        }
+    }
+
+    document.getElementById("cropForm").addEventListener("submit", function(event) {
+        const requiredFields = this.querySelectorAll("[required]");
+
+        for (const field of requiredFields) {
+            if (!field.checkValidity()) {
+                event.preventDefault();
+
+                const fieldStep = field.closest(".step-content");
+                const index = Array.from(stepContents).indexOf(fieldStep);
+
+                showStep(index);
+                field.reportValidity();
+                return;
+            }
+        }
+    });
+
+    function confirmDelete() {
+        const language = localStorage.getItem("farmconnect_language") || "en";
+        return confirm(translations[language].delete_confirm);
+    }
+
+    showStep(0);
+</script>
+
+</body>
+</html>

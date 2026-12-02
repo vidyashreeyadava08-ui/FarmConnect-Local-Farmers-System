@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | FarmConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #edf3e9;
+            color: #294633;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 32px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(35, 75, 49, .12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #24613b;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718071;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd8c8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 23px;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #24613b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #194b2d; }
+
+        .links {
+            text-align: center;
+            margin-top: 20px;
+            line-height: 2;
+        }
+
+        a {
+            color: #24613b;
+            font-weight: bold;
+        }
+
+        .language { margin-bottom: 20px; }
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+    <div class="language">
+        <label for="language">Language / ಭಾಷೆ / மொழி / भाषा</label>
+        <select id="language" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+
+    <h1 id="title">Customer Login</h1>
+    <p class="subtitle" id="subtitle">Welcome back to FarmConnect 🌱</p>
+
+    <form method="POST" action="{{ url_for('customer_login') }}">
+
+        <label for="email" id="emailLabel">Email Address</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label for="password" id="passwordLabel">Password</label>
+        <input type="password" id="password" name="password"
+               placeholder="Enter your password" required>
+
+        <button type="submit" id="loginButton">Login</button>
+
+    </form>
+
+    <div class="links">
+        <span id="newCustomer">New customer?</span>
+        <a href="{{ url_for('customer_register') }}" id="registerLink">
+            Create Account
+        </a>
+        <br>
+        <a href="{{ url_for('home') }}" id="homeLink">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+const translations = {
+    en: {
+        title:"Customer Login",
+        subtitle:"Welcome back to FarmConnect 🌱",
+        email:"Email Address",
+        emailHint:"Enter your email",
+        password:"Password",
+        passwordHint:"Enter your password",
+        login:"Login",
+        newCustomer:"New customer?",
+        register:"Create Account",
+        home:"Back to Home"
+    },
+    kn: {
+        title:"ಗ್ರಾಹಕರ ಲಾಗಿನ್",
+        subtitle:"FarmConnect ಗೆ ಮತ್ತೆ ಸ್ವಾಗತ 🌱",
+        email:"ಇಮೇಲ್ ವಿಳಾಸ",
+        emailHint:"ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+        password:"ಪಾಸ್‌ವರ್ಡ್",
+        passwordHint:"ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
+        login:"ಲಾಗಿನ್",
+        newCustomer:"ಹೊಸ ಗ್ರಾಹಕರೇ?",
+        register:"ಖಾತೆ ರಚಿಸಿ",
+        home:"ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+    },
+    te: {
+        title:"కస్టమర్ లాగిన్",
+        subtitle:"FarmConnect కు తిరిగి స్వాగతం 🌱",
+        email:"ఇమెయిల్ చిరునామా",
+        emailHint:"మీ ఇమెయిల్ నమోదు చేయండి",
+        password:"పాస్‌వర్డ్",
+        passwordHint:"మీ పాస్‌వర్డ్ నమోదు చేయండి",
+        login:"లాగిన్",
+        newCustomer:"కొత్త కస్టమరా?",
+        register:"ఖాతా సృష్టించండి",
+        home:"హోమ్‌కు తిరిగి వెళ్ళండి"
+    },
+    ta: {
+        title:"வாடிக்கையாளர் உள்நுழைவு",
+        subtitle:"FarmConnect-க்கு மீண்டும் வரவேற்கிறோம் 🌱",
+        email:"மின்னஞ்சல் முகவரி",
+        emailHint:"உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+        password:"கடவுச்சொல்",
+        passwordHint:"உங்கள் கடவுச்சொல்லை உள்ளிடவும்",
+        login:"உள்நுழை",
+        newCustomer:"புதிய வாடிக்கையாளரா?",
+        register:"கணக்கை உருவாக்கு",
+        home:"முகப்புக்குத் திரும்பு"
+    },
+    hi: {
+        title:"ग्राहक लॉगिन",
+        subtitle:"FarmConnect में आपका फिर से स्वागत है 🌱",
+        email:"ईमेल पता",
+        emailHint:"अपना ईमेल दर्ज करें",
+        password:"पासवर्ड",
+        passwordHint:"अपना पासवर्ड दर्ज करें",
+        login:"लॉगिन",
+        newCustomer:"नए ग्राहक हैं?",
+        register:"खाता बनाएं",
+        home:"होम पर वापस जाएं"
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang] || translations.en;
+
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("subtitle").textContent = t.subtitle;
+    document.getElementById("emailLabel").textContent = t.email;
+    document.getElementById("email").placeholder = t.emailHint;
+    document.getElementById("passwordLabel").textContent = t.password;
+    document.getElementById("password").placeholder = t.passwordHint;
+    document.getElementById("loginButton").textContent = t.login;
+    document.getElementById("newCustomer").textContent = t.newCustomer;
+    document.getElementById("registerLink").textContent = t.register;
+    document.getElementById("homeLink").textContent = t.home;
+
+    localStorage.setItem("farmconnect_language", lang);
+}
+
+const savedLanguage = localStorage.getItem("farmconnect_language") || "en";
+document.getElementById("language").value = savedLanguage;
+changeLanguage(savedLanguage);
+</script>
+
+</body>
+</html>

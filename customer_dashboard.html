@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FarmConnect | Customer Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #183c2d;
+            --green-light: #285c43;
+            --gold: #c5a45d;
+            --cream: #f8f6ef;
+            --white: #ffffff;
+            --terracotta: #bd7355;
+            --text: #27372e;
+            --muted: #788279;
+            --border: #e8e7dd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: .3px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #f4f2e9;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border-radius: 6px;
+            border: 1px solid #ffffff55;
+            background: #234c39;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            padding: 65px 8%;
+            color: white;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(13, 37, 26, .88),
+                    rgba(13, 37, 26, .38)),
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: #e2c987;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 5vw, 57px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #f0eee6;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 500px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 25px;
+            background: var(--gold);
+            color: #20392b;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1320px;
+            margin: auto;
+            padding: 55px 6%;
+        }
+
+        .welcome {
+            margin-bottom: 32px;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--green);
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            background: white;
+            padding: 15px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+            margin-bottom: 48px;
+            box-shadow: 0 8px 25px rgba(31, 56, 39, .04);
+        }
+
+        .search-area input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+        }
+
+        .search-area button {
+            border: none;
+            padding: 13px 28px;
+            background: var(--green);
+            color: white;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .search-area button:hover {
+            background: var(--green-light);
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 29px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 13px;
+        }
+
+        /* CROPS GRID */
+
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .crop-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(31, 56, 39, .11);
+        }
+
+        .image-wrapper {
+            height: 215px;
+            position: relative;
+            overflow: hidden;
+            background: #e6eadf;
+        }
+
+        .crop-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .crop-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .no-image {
+            height: 215px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            background: #e8eee4;
+        }
+
+        .product-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--green);
+            color: white;
+            padding: 7px 12px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+
+        .crop-details {
+            padding: 21px;
+        }
+
+        .crop-details h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--terracotta);
+            margin-bottom: 15px;
+        }
+
+        .price small {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .crop-info {
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .crop-info p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+
+        .crop-info strong {
+            color: var(--text);
+        }
+
+        .description {
+            margin-top: 12px;
+            color: #68746b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ADD TO CART */
+
+        .cart-form {
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .cart-form label {
+            display: block;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .quantity-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .quantity-input:focus {
+            border-color: var(--gold);
+        }
+
+        .add-button {
+            width: 100%;
+            padding: 13px;
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .add-button:hover {
+            background: var(--terracotta);
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green);
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--green);
+            color: #e9eee8;
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            header {
+                padding: 17px 5%;
+            }
+
+            nav {
+                gap: 14px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 350px;
+                padding: 45px 7%;
+            }
+
+            .container {
+                padding: 35px 5%;
+            }
+
+            .search-area {
+                flex-direction: column;
+            }
+
+            .search-area button {
+                width: 100%;
+            }
+
+            .section-heading {
+                align-items: start;
+            }
+
+            .crop-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .logo {
+                font-size: 23px;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="{{ url_for('customer_dashboard') }}" class="logo">
+        Farm<span>Connect</span>
+    </a>
+
+    <nav>
+        <a href="{{ url_for('customer_dashboard') }}" id="homeLink">Home</a>
+
+        <a href="{{ url_for('view_cart') }}" id="cartLink">My Cart</a>
+
+        <a href="{{ url_for('customer_orders') }}" id="ordersLink">My Orders</a>
+
+        <a href="{{ url_for('customer_logout') }}" id="logoutLink">Logout</a>
+
+        <select class="language-select" id="language"
+                onchange="changeLanguage(this.value)">
+
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+
+        </select>
+    </nav>
+
+</header>
+
+
+<!-- HERO BANNER -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow" id="heroEyebrow">
+            Fresh From Local Farms
+        </div>
+
+        <h1 id="heroTitle">
+            Nature's Best,<br>
+            Delivered Fresh.
+        </h1>
+
+        <p id="heroText">
+            Discover quality crops directly from local farmers.
+            Support farming communities and enjoy fresh produce
+            with FarmConnect.
+        </p>
+
+        <a href="#availableCrops" class="hero-button" id="heroButton">
+            Explore Fresh Crops →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <section class="welcome">
+
+        <h2 id="welcomeTitle">
+            Welcome, {{ session.get('customer_name', 'Customer') }}!
+        </h2>
+
+        <p id="welcomeText">
+            Your trusted marketplace for fresh and local agricultural products.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <form class="search-area"
+          method="GET"
+          action="{{ url_for('customer_dashboard') }}">
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search_query }}"
+            id="searchInput"
+            placeholder="Search crops or location..."
+        >
+
+        <button type="submit" id="searchButton">
+            Search Crops
+        </button>
+
+    </form>
+
+
+    <!-- CROPS -->
+
+    <section id="availableCrops">
+
+        <div class="section-heading">
+
+            <div>
+                <h2 id="cropsTitle">Discover Fresh Crops</h2>
+
+                <div class="gold-line"></div>
+
+                <p id="cropsSubtitle">
+                    Fresh produce, directly from farmers to your home.
+                </p>
+            </div>
+
+        </div>
+
+
+        {% if crops %}
+
+        <div class="crop-grid">
+
+            {% for crop in crops %}
+
+            <article class="crop-card">
+
+                <div class="image-wrapper">
+
+                    {% if crop['image'] %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + crop['image']) }}"
+                        alt="{{ crop['crop_name'] }}"
+                    >
+
+                    {% else %}
+
+                    <div class="no-image">🌾</div>
+
+                    {% endif %}
+
+                    <span class="product-label" id="freshLabel">
+                        Local Produce
+                    </span>
+
+                </div>
+
+
+                <div class="crop-details">
+
+                    <h3>{{ crop['crop_name'] }}</h3>
+
+                    <div class="price">
+                        ₹{{ crop['price'] }}
+                        <small>/ kg</small>
+                    </div>
+
+
+                    <div class="crop-info">
+
+                        <p>
+                            <strong class="availableLabel">Available:</strong>
+                            {{ crop['quantity'] }} kg
+                        </p>
+
+                        <p>
+                            <strong class="locationLabel">Location:</strong>
+                            {{ crop['location'] }}
+                        </p>
+
+                        <p>
+                            <strong class="farmerLabel">Farmer:</strong>
+                            {{ crop['farmer_name'] }}
+                        </p>
+
+                        {% if crop['expected_harvest_date'] %}
+
+                        <p>
+                            <strong class="harvestLabel">
+                                Expected Harvest:
+                            </strong>
+
+                            {{ crop['expected_harvest_date'] }}
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if crop['description'] %}
+
+                    <p class="description">
+                        {{ crop['description'] }}
+                    </p>
+
+                    {% endif %}
+
+
+                    <!-- ADD TO CART -->
+
+                    <form
+                        class="cart-form"
+                        method="POST"
+                        action="{{ url_for('add_to_cart', crop_id=crop['id']) }}"
+                    >
+
+                        <label for="quantity{{ crop['id'] }}"
+                               class="quantityLabel">
+
+                            Enter Quantity (kg)
+
+                        </label>
+
+                        <input
+                            class="quantity-input"
+                            type="number"
+                            id="quantity{{ crop['id'] }}"
+                            name="quantity"
+                            min="0.01"
+                            max="{{ crop['quantity'] }}"
+                            step="0.01"
+                            value="1"
+                            required
+                        >
+
+                        <button
+                            class="add-button"
+                            type="submit"
+                        >
+                            🛒 <span class="addButtonText">Add to Cart</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">🌱</div>
+
+            <h3 id="emptyTitle">No Crops Found</h3>
+
+            <p id="emptyText">
+                Try searching for another crop name or location.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <strong>FarmConnect</strong>
+
+    <p id="footerText">
+        Connecting Farmers and Customers
+    </p>
+
+    <p>© 2026 FarmConnect. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- LANGUAGE TRANSLATIONS -->
+
+<script>
+
+const translations = {
+
+    en: {
+        home: "Home",
+        cart: "My Cart",
+        orders: "My Orders",
+        logout: "Logout",
+        eyebrow: "Fresh From Local Farms",
+        heroTitle: "Nature's Best, Delivered Fresh.",
+        heroText: "Discover quality crops directly from local farmers. Support farming communities and enjoy fresh produce with FarmConnect.",
+        heroButton: "Explore Fresh Crops →",
+        welcome: "Welcome",
+        welcomeText: "Your trusted marketplace for fresh and local agricultural products.",
+        search: "Search crops or location...",
+        searchButton: "Search Crops",
+        crops: "Discover Fresh Crops",
+        subtitle: "Fresh produce, directly from farmers to your home.",
+        fresh: "Local Produce",
+        available: "Available:",
+        location: "Location:",
+        farmer: "Farmer:",
+        harvest: "Expected Harvest:",
+        quantity: "Enter Quantity (kg)",
+        add: "Add to Cart",
+        empty: "No Crops Found",
+        emptyText: "Try searching for another crop name or location.",
+        footer: "Connecting Farmers and Customers"
+    },
+
+    kn: {
+        home: "ಮುಖಪುಟ",
+        cart: "ನನ್ನ ಕಾರ್ಟ್",
+        orders: "ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+        logout: "ಲಾಗ್‌ಔಟ್",
+        eyebrow: "ಸ್ಥಳೀಯ ಕೃಷಿ ಉತ್ಪನ್ನಗಳು",
+        heroTitle: "ಪ್ರಕೃತಿಯ ಉತ್ತಮ ಉತ್ಪನ್ನಗಳು, ತಾಜಾವಾಗಿ ನಿಮ್ಮ ಮನೆಗೆ.",
+        heroText: "ಸ್ಥಳೀಯ ರೈತರಿಂದ ನೇರವಾಗಿ ಉತ್ತಮ ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ. ರೈತ ಸಮುದಾಯವನ್ನು ಬೆಂಬಲಿಸಿ.",
+        heroButton: "ಬೆಳೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ →",
+        welcome: "ಸ್ವಾಗತ",
+        welcomeText: "ತಾಜಾ ಕೃಷಿ ಉತ್ಪನ್ನಗಳಿಗಾಗಿ ನಿಮ್ಮ ವಿಶ್ವಾಸಾರ್ಹ ಮಾರುಕಟ್ಟೆ.",
+        search: "ಬೆಳೆ ಅಥವಾ ಸ್ಥಳವನ್ನು ಹುಡುಕಿ...",
+        searchButton: "ಹುಡುಕಿ",
+        crops: "ತಾಜಾ ಬೆಳೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+        subtitle: "ರೈತರಿಂದ ನೇರವಾಗಿ ನಿಮ್ಮ ಮನೆಗೆ ತಾಜಾ ಉತ್ಪನ್ನಗಳು.",
+        fresh: "ಸ್ಥಳೀಯ ಉತ್ಪನ್ನ",
+        available: "ಲಭ್ಯವಿದೆ:",
+        location: "ಸ್ಥಳ:",
+        farmer: "ರೈತ:",
+        harvest: "ನಿರೀಕ್ಷಿತ ಕೊಯ್ಲು:",
+        quantity: "ಪ್ರಮಾಣ ನಮೂದಿಸಿ (ಕೆಜಿ)",
+        add: "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ",
+        empty: "ಯಾವುದೇ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ",
+        emptyText: "ಬೇರೆ ಬೆಳೆ ಅಥವಾ ಸ್ಥಳವನ್ನು ಹುಡುಕಿ.",
+        footer: "ರೈತರು ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸುವ ವೇದಿಕೆ"
+    },
+
+    te: {
+        home: "హోమ్",
+        cart: "నా కార్ట్",
+        orders: "నా ఆర్డర్లు",
+        logout: "లాగ్అవుట్",
+        eyebrow: "స్థానిక పొలాల నుండి తాజా ఉత్పత్తులు",
+        heroTitle: "ప్రకృతి అందించే ఉత్తమ పంటలు మీ ఇంటికి.",
+        heroText: "స్థానిక రైతుల నుండి నేరుగా నాణ్యమైన పంటలను కొనండి. రైతులకు మద్దతు ఇవ్వండి.",
+        heroButton: "పంటలను చూడండి →",
+        welcome: "స్వాగతం",
+        welcomeText: "తాజా వ్యవసాయ ఉత్పత్తుల కోసం మీ నమ్మకమైన మార్కెట్.",
+        search: "పంట లేదా ప్రాంతాన్ని వెతకండి...",
+        searchButton: "వెతకండి",
+        crops: "తాజా పంటలను కనుగొనండి",
+        subtitle: "రైతుల నుండి నేరుగా మీ ఇంటికి తాజా ఉత్పత్తులు.",
+        fresh: "స్థానిక ఉత్పత్తి",
+        available: "అందుబాటులో:",
+        location: "ప్రాంతం:",
+        farmer: "రైతు:",
+        harvest: "అంచనా కోత తేదీ:",
+        quantity: "పరిమాణం నమోదు చేయండి (కిలోలు)",
+        add: "కార్ట్‌కు జోడించండి",
+        empty: "పంటలు కనుగొనబడలేదు",
+        emptyText: "మరొక పంట పేరు లేదా ప్రాంతాన్ని వెతకండి.",
+        footer: "రైతులు మరియు వినియోగదారులను కలిపే వేదిక"
+    },
+
+    ta: {
+        home: "முகப்பு",
+        cart: "எனது கூடை",
+        orders: "எனது ஆர்டர்கள்",
+        logout: "வெளியேறு",
+        eyebrow: "உள்ளூர் பண்ணைகளிலிருந்து புதிய விளைபொருட்கள்",
+        heroTitle: "இயற்கையின் சிறந்த விளைபொருட்கள் உங்கள் வீட்டிற்கு.",
+        heroText: "உள்ளூர் விவசாயிகளிடமிருந்து நேரடியாக தரமான பயிர்களை வாங்குங்கள். விவசாயிகளுக்கு ஆதரவளியுங்கள்.",
+        heroButton: "பயிர்களைப் பாருங்கள் →",
+        welcome: "வரவேற்கிறோம்",
+        welcomeText: "புதிய விவசாயப் பொருட்களுக்கான உங்கள் நம்பகமான சந்தை.",
+        search: "பயிர் அல்லது இடத்தைத் தேடுங்கள்...",
+        searchButton: "தேடு",
+        crops: "புதிய பயிர்களைக் கண்டறியுங்கள்",
+        subtitle: "விவசாயிகளிடமிருந்து நேரடியாக உங்கள் வீட்டிற்கு.",
+        fresh: "உள்ளூர் விளைபொருள்",
+        available: "கிடைக்கும் அளவு:",
+        location: "இடம்:",
+        farmer: "விவசாயி:",
+        harvest: "எதிர்பார்க்கப்படும் அறுவடை:",
+        quantity: "அளவை உள்ளிடவும் (கிலோ)",
+        add: "கூடையில் சேர்",
+        empty: "பயிர்கள் எதுவும் இல்லை",
+        emptyText: "வேறு பயிர் பெயர் அல்லது இடத்தைத் தேடுங்கள்.",
+        footer: "விவசாயிகளையும் வாடிக்கையாளர்களையும் இணைக்கும் தளம்"
+    },
+
+    hi: {
+        home: "होम",
+        cart: "मेरा कार्ट",
+        orders: "मेरे ऑर्डर",
+        logout: "लॉगआउट",
+        eyebrow: "स्थानीय खेतों से ताज़ा उत्पाद",
+        heroTitle: "प्रकृति की बेहतरीन फसलें, सीधे आपके घर।",
+        heroText: "स्थानीय किसानों से सीधे अच्छी गुणवत्ता वाली फसलें खरीदें। किसान समुदाय का समर्थन करें।",
+        heroButton: "फसलें देखें →",
+        welcome: "स्वागत है",
+        welcomeText: "ताज़े कृषि उत्पादों के लिए आपका विश्वसनीय बाज़ार।",
+        search: "फसल या स्थान खोजें...",
+        searchButton: "फसल खोजें",
+        crops: "ताज़ी फसलें खोजें",
+        subtitle: "किसानों से सीधे आपके घर तक ताज़ा उत्पाद।",
+        fresh: "स्थानीय उत्पाद",
+        available: "उपलब्ध:",
+        location: "स्थान:",
+        farmer: "किसान:",
+        harvest: "अपेक्षित कटाई:",
+        quantity: "मात्रा दर्ज करें (किलो)",
+        add: "कार्ट में जोड़ें",
+        empty: "कोई फसल नहीं मिली",
+        emptyText: "दूसरी फसल या स्थान खोजें।",
+        footer: "किसानों और ग्राहकों को जोड़ने वाला मंच"
+    }
+
+};
+
+
+function changeLanguage(lang) {
+
+    const t = translations[lang] || translations.en;
+
+    document.documentElement.lang = lang;
+
+    document.getElementById("homeLink").textContent = t.home;
+    document.getElementById("cartLink").textContent = t.cart;
+    document.getElementById("ordersLink").textContent = t.orders;
+    document.getElementById("logoutLink").textContent = t.logout;
+
+    document.getElementById("heroEyebrow").textContent = t.eyebrow;
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroText").textContent = t.heroText;
+    document.getElementById("heroButton").textContent = t.heroButton;
+
+    document.getElementById("welcomeText").textContent = t.welcomeText;
+
+    document.getElementById("searchInput").placeholder = t.search;
+    document.getElementById("searchButton").textContent = t.searchButton;
+
+    document.getElementById("cropsTitle").textContent = t.crops;
+    document.getElementById("cropsSubtitle").textContent = t.subtitle;
+
+    document.querySelectorAll(".availableLabel").forEach(
+        e => e.textContent = t.available
+    );
+
+    document.querySelectorAll(".locationLabel").forEach(
+        e => e.textContent = t.location
+    );
+
+    document.querySelectorAll(".farmerLabel").forEach(
+        e => e.textContent = t.farmer
+    );
+
+    document.querySelectorAll(".harvestLabel").forEach(
+        e => e.textContent = t.harvest
+    );
+
+    document.querySelectorAll(".quantityLabel").forEach(
+        e => e.textContent = t.quantity
+    );
+
+    document.querySelectorAll(".addButtonText").forEach(
+        e => e.textContent = t.add
+    );
+
+    document.querySelectorAll(".product-label").forEach(
+        e => e.textContent = t.fresh
+    );
+
+    const emptyTitle = document.getElementById("emptyTitle");
+
+    if (emptyTitle) {
+        emptyTitle.textContent = t.empty;
+    }
+
+    const emptyText = document.getElementById("emptyText");
+
+    if (emptyText) {
+        emptyText.textContent = t.emptyText;
+    }
+
+    document.getElementById("footerText").textContent = t.footer;
+
+    localStorage.setItem("farmconnect_language", lang);
+}
+
+
+// RESTORE SAVED LANGUAGE
+
+const savedLanguage =
+    localStorage.getItem("farmconnect_language") || "en";
+
+document.getElementById("language").value = savedLanguage;
+
+changeLanguage(savedLanguage);
+
+</script>
+
+</body>
+</html>

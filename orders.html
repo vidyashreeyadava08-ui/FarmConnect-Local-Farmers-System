@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | FarmConnect</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #edf3e9;
+            color: #294633;
+        }
+
+        header {
+            background: #24613b;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        header h2 { margin: 0; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .language {
+            padding: 8px;
+            border-radius: 7px;
+            border: none;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        h1 { color: #1e5734; }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(35, 75, 49, .08);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #e1e9df;
+            padding-bottom: 12px;
+        }
+
+        .order-header h3 {
+            color: #24613b;
+            margin: 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e5f2e5;
+            color: #24613b;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .item {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1eb;
+            line-height: 1.7;
+        }
+
+        .total {
+            text-align: right;
+            color: #1e713d;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .empty {
+            background: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-radius: 13px;
+        }
+
+        .empty a, .back-link {
+            color: #24613b;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #718071;
+        }
+
+        @media(max-width: 600px) {
+            header { padding: 15px; }
+            .container { padding: 20px 14px; }
+            .order-card { padding: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🌱 FarmConnect</h2>
+
+    <div>
+        <a href="{{ url_for('customer_dashboard') }}" id="shopLink">Shop Crops</a>
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('view_cart') }}" id="cartLink">My Cart</a>
+        &nbsp; | &nbsp;
+
+        <select class="language" id="language"
+                onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+</header>
+
+<main class="container">
+
+    <h1 id="title">📦 My Orders</h1>
+    <p id="subtitle">View your purchased crops and order details.</p>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+                <div>
+                    <h3>
+                        <span id="orderLabel">Order #</span>{{ order['id'] }}
+                    </h3>
+
+                    <p>
+                        <strong id="dateLabel">Date:</strong>
+                        {{ order['created_at'] }}
+                    </p>
+                </div>
+
+                <span class="status">
+                    <span id="statusLabel">Status:</span>
+                    {{ order['status'] }}
+                </span>
+            </div>
+
+            <h4 id="itemsTitle">Purchased Items</h4>
+
+            {% for item in order_items[order['id']] %}
+                <div class="item">
+                    <strong>{{ item['crop_name'] }}</strong>
+                    <br>
+                    <span id="quantityLabel">Quantity:</span>
+                    {{ item['quantity'] }} kg
+                    <br>
+                    <span id="priceLabel">Price:</span>
+                    ₹{{ item['price'] }} / kg
+                    <br>
+                    <span id="subtotalLabel">Subtotal:</span>
+                    ₹{{ "%.2f"|format(item['quantity']|float * item['price']|float) }}
+                </div>
+            {% endfor %}
+
+            <div class="total">
+                <span id="totalLabel">Total Amount:</span>
+                ₹{{ "%.2f"|format(order['total_amount']|float) }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2 id="emptyTitle">No Orders Yet!</h2>
+            <p id="emptyText">
+                You haven't placed any orders. Start shopping for fresh crops.
+            </p>
+            <a href="{{ url_for('customer_dashboard') }}" id="browseLink">
+                Browse Crops
+            </a>
+        </div>
+
+    {% endif %}
+
+    <p>
+        <a class="back-link"
+           href="{{ url_for('customer_dashboard') }}"
+           id="backLink">← Back to Shopping</a>
+    </p>
+
+</main>
+
+<footer>
+    © 2026 FarmConnect | <span id="footerText">Connecting Farmers and Customers</span>
+</footer>
+
+<script>
+const translations = {
+    en: {
+        shop:"Shop Crops", cart:"My Cart", title:"📦 My Orders",
+        subtitle:"View your purchased crops and order details.",
+        order:"Order #", date:"Date:", status:"Status:",
+        items:"Purchased Items", quantity:"Quantity:",
+        price:"Price:", subtotal:"Subtotal:", total:"Total Amount:",
+        empty:"No Orders Yet!",
+        emptyText:"You haven't placed any orders. Start shopping for fresh crops.",
+        browse:"Browse Crops", back:"← Back to Shopping",
+        footer:"Connecting Farmers and Customers"
+    },
+
+    kn: {
+        shop:"ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ", cart:"ನನ್ನ ಕಾರ್ಟ್",
+        title:"📦 ನನ್ನ ಆರ್ಡರ್‌ಗಳು",
+        subtitle:"ನಿಮ್ಮ ಖರೀದಿಸಿದ ಬೆಳೆಗಳು ಮತ್ತು ಆರ್ಡರ್ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ.",
+        order:"ಆರ್ಡರ್ #", date:"ದಿನಾಂಕ:", status:"ಸ್ಥಿತಿ:",
+        items:"ಖರೀದಿಸಿದ ವಸ್ತುಗಳು", quantity:"ಪ್ರಮಾಣ:",
+        price:"ಬೆಲೆ:", subtotal:"ಉಪಮೊತ್ತ:", total:"ಒಟ್ಟು ಮೊತ್ತ:",
+        empty:"ಇನ್ನೂ ಯಾವುದೇ ಆರ್ಡರ್‌ಗಳಿಲ್ಲ!",
+        emptyText:"ನೀವು ಇನ್ನೂ ಆರ್ಡರ್ ಮಾಡಿಲ್ಲ. ತಾಜಾ ಬೆಳೆಗಳನ್ನು ಖರೀದಿಸಿ.",
+        browse:"ಬೆಳೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ", back:"← ಖರೀದಿಗೆ ಹಿಂತಿರುಗಿ",
+        footer:"ರೈತರು ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸುವ ವೇದಿಕೆ"
+    },
+
+    te: {
+        shop:"పంటలను కొనండి", cart:"నా కార్ట్",
+        title:"📦 నా ఆర్డర్లు",
+        subtitle:"మీ కొనుగోలు చేసిన పంటలు మరియు ఆర్డర్ వివరాలను చూడండి.",
+        order:"ఆర్డర్ #", date:"తేదీ:", status:"స్థితి:",
+        items:"కొనుగోలు చేసిన వస్తువులు", quantity:"పరిమాణం:",
+        price:"ధర:", subtotal:"ఉపమొత్తం:", total:"మొత్తం:",
+        empty:"ఇంకా ఆర్డర్లు లేవు!",
+        emptyText:"మీరు ఇంకా ఆర్డర్ చేయలేదు. తాజా పంటలను కొనండి.",
+        browse:"పంటలను చూడండి", back:"← షాపింగ్‌కు తిరిగి వెళ్ళండి",
+        footer:"రైతులు మరియు వినియోగదారులను కలిపే వేదిక"
+    },
+
+    ta: {
+        shop:"பயிர்களை வாங்குங்கள்", cart:"எனது கூடை",
+        title:"📦 எனது ஆர்டர்கள்",
+        subtitle:"நீங்கள் வாங்கிய பயிர்கள் மற்றும் ஆர்டர் விவரங்களைப் பார்க்கவும்.",
+        order:"ஆர்டர் #", date:"தேதி:", status:"நிலை:",
+        items:"வாங்கிய பொருட்கள்", quantity:"அளவு:",
+        price:"விலை:", subtotal:"கூட்டுத்தொகை:", total:"மொத்த தொகை:",
+        empty:"இன்னும் ஆர்டர்கள் இல்லை!",
+        emptyText:"நீங்கள் இன்னும் ஆர்டர் செய்யவில்லை. புதிய பயிர்களை வாங்குங்கள்.",
+        browse:"பயிர்களைப் பார்க்கவும்", back:"← வாங்குவதற்குத் திரும்பு",
+        footer:"விவசாயிகளையும் வாடிக்கையாளர்களையும் இணைக்கும் தளம்"
+    },
+
+    hi: {
+        shop:"फसलें खरीदें", cart:"मेरा कार्ट",
+        title:"📦 मेरे ऑर्डर",
+        subtitle:"खरीदी गई फसलों और ऑर्डर का विवरण देखें।",
+        order:"ऑर्डर #", date:"तारीख:", status:"स्थिति:",
+        items:"खरीदी गई वस्तुएं", quantity:"मात्रा:",
+        price:"कीमत:", subtotal:"उपयोग राशि:", total:"कुल राशि:",
+        empty:"अभी तक कोई ऑर्डर नहीं!",
+        emptyText:"आपने अभी तक ऑर्डर नहीं किया है। ताज़ी फसलें खरीदें।",
+        browse:"फसलें देखें", back:"← खरीदारी पर वापस जाएं",
+        footer:"किसानों और ग्राहकों को जोड़ने वाला मंच"
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang] || translations.en;
+
+    const set = (id, value) => {
+        document.querySelectorAll("#" + id).forEach(el => {
+            el.textContent = value;
+        });
+    };
+
+    set("shopLink", t.shop);
+    set("cartLink", t.cart);
+    set("title", t.title);
+    set("subtitle", t.subtitle);
+    set("orderLabel", t.order);
+    set("dateLabel", t.date);
+    set("statusLabel", t.status);
+    set("itemsTitle", t.items);
+    set("quantityLabel", t.quantity);
+    set("priceLabel", t.price);
+    set("subtotalLabel", t.subtotal);
+    set("totalLabel", t.total);
+    set("emptyTitle", t.empty);
+    set("emptyText", t.emptyText);
+    set("browseLink", t.browse);
+    set("backLink", t.back);
+    set("footerText", t.footer);
+
+    localStorage.setItem("farmconnect_language", lang);
+}
+
+const savedLanguage = localStorage.getItem("farmconnect_language") || "en";
+document.getElementById("language").value = savedLanguage;
+changeLanguage(savedLanguage);
+</script>
+
+</body>
+</html>

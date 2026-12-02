@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart | FarmConnect</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf3e9;
+    color: #294633;
+}
+header {
+    background: #24613b;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+header h2 { margin: 0; }
+header a { color: white; text-decoration: none; font-weight: bold; }
+.container { max-width: 950px; margin: auto; padding: 30px 20px; }
+h1 { color: #1e5734; }
+.cart-item {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(35,75,49,.08);
+}
+.cart-item h3 { color: #24613b; margin-top: 0; }
+input {
+    width: 100%;
+    max-width: 150px;
+    padding: 10px;
+    border: 1px solid #cbd8c8;
+    border-radius: 7px;
+}
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #24613b;
+    color: white;
+    font-weight: bold;
+    margin: 5px 5px 5px 0;
+}
+button:hover { background: #194b2d; }
+.remove { background: #a63e35; }
+.remove:hover { background: #812b25; }
+.total {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-top: 22px;
+}
+.total h2 { color: #1e713d; }
+.order-button { width: 100%; padding: 14px; font-size: 16px; }
+.empty {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+.links { margin-top: 20px; }
+.links a { color: #24613b; margin-right: 18px; font-weight: bold; }
+.language { padding: 7px; border-radius: 6px; }
+@media(max-width:600px) {
+    header { padding: 15px; }
+    .container { padding: 20px 14px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <h2>🌱 FarmConnect</h2>
+    <div>
+        <a href="{{ url_for('customer_dashboard') }}" id="shopLink">Continue Shopping</a>
+        &nbsp; | &nbsp;
+        <a href="{{ url_for('customer_orders') }}" id="ordersLink">My Orders</a>
+        &nbsp; | &nbsp;
+        <select class="language" id="language" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+</header>
+
+<main class="container">
+    <h1 id="title">🛒 My Shopping Cart</h1>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <h3>{{ item['crop_name'] }}</h3>
+
+            {% if item['image'] %}
+            <img src="{{ url_for('static', filename='uploads/' + item['image']) }}"
+                 alt="{{ item['crop_name'] }}"
+                 style="width:130px;height:100px;object-fit:cover;border-radius:8px;">
+            {% endif %}
+
+            <p><strong id="priceLabel">Price:</strong> ₹{{ item['price'] }} / kg</p>
+            <p><strong id="locationLabel">Location:</strong> {{ item['location'] }}</p>
+            <p><strong id="availableLabel">Available:</strong> {{ item['available_quantity'] }} kg</p>
+
+            <form method="POST"
+                  action="{{ url_for('update_cart', cart_id=item['cart_id']) }}">
+                <label id="quantityLabel" for="qty{{ item['cart_id'] }}">Quantity (kg)</label><br>
+                <input type="number"
+                       id="qty{{ item['cart_id'] }}"
+                       name="quantity"
+                       min="0.01"
+                       max="{{ item['available_quantity'] }}"
+                       step="0.01"
+                       value="{{ item['cart_quantity'] }}"
+                       required>
+                <br>
+                <button type="submit" id="updateButton">Update Quantity</button>
+            </form>
+
+            <p>
+                <strong id="subtotalLabel">Subtotal:</strong>
+                ₹{{ "%.2f"|format(item['price']|float * item['cart_quantity']|float) }}
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('remove_from_cart', cart_id=item['cart_id']) }}">
+                <button type="submit" class="remove" id="removeButton">Remove</button>
+            </form>
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            <h2>
+                <span id="totalLabel">Total Amount:</span>
+                ₹{{ "%.2f"|format(total|float) }}
+            </h2>
+
+            <form method="POST" action="{{ url_for('place_order') }}"
+                  onsubmit="return confirm('Are you sure you want to place this order?');">
+                <button type="submit" class="order-button" id="placeButton">
+                    Place Order
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <div class="empty">
+            <h2 id="emptyTitle">Your cart is empty!</h2>
+            <p id="emptyText">Add some fresh crops to your cart.</p>
+            <a href="{{ url_for('customer_dashboard') }}" id="browseLink">
+                Browse Crops
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="links">
+        <a href="{{ url_for('customer_dashboard') }}" id="backLink">← Back to Shopping</a>
+    </div>
+</main>
+
+<script>
+const translations = {
+    en: {
+        shop:"Continue Shopping", orders:"My Orders", title:"🛒 My Shopping Cart",
+        price:"Price:", location:"Location:", available:"Available:",
+        quantity:"Quantity (kg)", update:"Update Quantity", subtotal:"Subtotal:",
+        remove:"Remove", total:"Total Amount:", place:"Place Order",
+        empty:"Your cart is empty!", emptyText:"Add some fresh crops to your cart.",
+        browse:"Browse Crops", back:"← Back to Shopping"
+    },
+    kn: {
+        shop:"ಖರೀದಿ ಮುಂದುವರಿಸಿ", orders:"ನನ್ನ ಆರ್ಡರ್‌ಗಳು", title:"🛒 ನನ್ನ ಕಾರ್ಟ್",
+        price:"ಬೆಲೆ:", location:"ಸ್ಥಳ:", available:"ಲಭ್ಯವಿದೆ:",
+        quantity:"ಪ್ರಮಾಣ (ಕೆಜಿ)", update:"ಪ್ರಮಾಣ ನವೀಕರಿಸಿ", subtotal:"ಉಪಮೊತ್ತ:",
+        remove:"ತೆಗೆದುಹಾಕಿ", total:"ಒಟ್ಟು ಮೊತ್ತ:", place:"ಆರ್ಡರ್ ಮಾಡಿ",
+        empty:"ನಿಮ್ಮ ಕಾರ್ಟ್ ಖಾಲಿಯಾಗಿದೆ!", emptyText:"ನಿಮ್ಮ ಕಾರ್ಟ್‌ಗೆ ತಾಜಾ ಬೆಳೆಗಳನ್ನು ಸೇರಿಸಿ.",
+        browse:"ಬೆಳೆಗಳನ್ನು ವೀಕ್ಷಿಸಿ", back:"← ಖರೀದಿಗೆ ಹಿಂತಿರುಗಿ"
+    },
+    te: {
+        shop:"షాపింగ్ కొనసాగించండి", orders:"నా ఆర్డర్లు", title:"🛒 నా కార్ట్",
+        price:"ధర:", location:"ప్రాంతం:", available:"అందుబాటులో:",
+        quantity:"పరిమాణం (కిలోలు)", update:"పరిమాణాన్ని నవీకరించండి",
+        subtotal:"ఉపమొత్తం:", remove:"తొలగించు", total:"మొత్తం:", place:"ఆర్డర్ చేయండి",
+        empty:"మీ కార్ట్ ఖాళీగా ఉంది!", emptyText:"మీ కార్ట్‌లో తాజా పంటలను జోడించండి.",
+        browse:"పంటలను చూడండి", back:"← షాపింగ్‌కు తిరిగి వెళ్ళండి"
+    },
+    ta: {
+        shop:"தொடர்ந்து வாங்குங்கள்", orders:"எனது ஆர்டர்கள்", title:"🛒 எனது கூடை",
+        price:"விலை:", location:"இடம்:", available:"கிடைக்கும் அளவு:",
+        quantity:"அளவு (கிலோ)", update:"அளவைப் புதுப்பிக்கவும்",
+        subtotal:"கூட்டுத்தொகை:", remove:"நீக்கு", total:"மொத்த தொகை:",
+        place:"ஆர்டர் செய்யுங்கள்", empty:"உங்கள் கூடை காலியாக உள்ளது!",
+        emptyText:"புதிய பயிர்களை உங்கள் கூடையில் சேர்க்கவும்.",
+        browse:"பயிர்களைப் பார்க்கவும்", back:"← வாங்குவதற்குத் திரும்பு"
+    },
+    hi: {
+        shop:"खरीदारी जारी रखें", orders:"मेरे ऑर्डर", title:"🛒 मेरा कार्ट",
+        price:"कीमत:", location:"स्थान:", available:"उपलब्ध:",
+        quantity:"मात्रा (किलो)", update:"मात्रा अपडेट करें", subtotal:"उपयोग राशि:",
+        remove:"हटाएं", total:"कुल राशि:", place:"ऑर्डर करें",
+        empty:"आपका कार्ट खाली है!", emptyText:"अपने कार्ट में ताज़ी फसलें जोड़ें।",
+        browse:"फसलें देखें", back:"← खरीदारी पर वापस जाएं"
+    }
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    const set = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    };
+
+    set("shopLink", t.shop);
+    set("ordersLink", t.orders);
+    set("title", t.title);
+    set("priceLabel", t.price);
+    set("locationLabel", t.location);
+    set("availableLabel", t.available);
+    set("quantityLabel", t.quantity);
+    set("updateButton", t.update);
+    set("subtotalLabel", t.subtotal);
+    set("removeButton", t.remove);
+    set("totalLabel", t.total);
+    set("placeButton", t.place);
+    set("emptyTitle", t.empty);
+    set("emptyText", t.emptyText);
+    set("browseLink", t.browse);
+    set("backLink", t.back);
+
+    document.querySelectorAll("#priceLabel").forEach(e => e.textContent = t.price);
+    document.querySelectorAll("#locationLabel").forEach(e => e.textContent = t.location);
+    document.querySelectorAll("#availableLabel").forEach(e => e.textContent = t.available);
+    document.querySelectorAll("#quantityLabel").forEach(e => e.textContent = t.quantity);
+    document.querySelectorAll("#updateButton").forEach(e => e.textContent = t.update);
+    document.querySelectorAll("#subtotalLabel").forEach(e => e.textContent = t.subtotal);
+    document.querySelectorAll("#removeButton").forEach(e => e.textContent = t.remove);
+
+    localStorage.setItem("farmconnect_language", lang);
+}
+
+const savedLanguage = localStorage.getItem("farmconnect_language") || "en";
+document.getElementById("language").value = savedLanguage;
+changeLanguage(savedLanguage);
+</script>
+</body>
+</html>

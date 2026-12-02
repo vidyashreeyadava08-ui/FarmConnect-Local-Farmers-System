@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration | FarmConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5ed;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        .language-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .language-select {
+            padding: 9px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            color: #25813b;
+            cursor: pointer;
+        }
+
+        h2 {
+            text-align: center;
+            color: #25813b;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #25813b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #17652c;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #25813b;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="language-area">
+        <select id="languageSelect" class="language-select">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="te">తెలుగు</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+        </select>
+    </div>
+
+    <h2 data-i18n="title">🌱 Farmer Registration</h2>
+
+    <p data-i18n="subtitle">Create your farmer account</p>
+
+    <form method="POST" action="{{ url_for('farmer_register') }}">
+
+        <label for="name" data-i18n="nameLabel">Full Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label for="email" data-i18n="emailLabel">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+        >
+
+        <label for="password" data-i18n="passwordLabel">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+        >
+
+        <label for="phone" data-i18n="phoneLabel">Phone Number</label>
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter 10-digit phone number"
+            pattern="[0-9]{10}"
+            required
+        >
+
+        <label for="location" data-i18n="locationLabel">Village / Location</label>
+        <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Enter your village"
+            required
+        >
+
+        <button type="submit" data-i18n="registerButton">
+            Register
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('home') }}" class="back" data-i18n="backHome">
+        Back to Home
+    </a>
+
+</div>
+
+<script>
+
+const translations = {
+
+    en: {
+        title: "🌱 Farmer Registration",
+        subtitle: "Create your farmer account",
+        nameLabel: "Full Name",
+        emailLabel: "Email Address",
+        passwordLabel: "Password",
+        phoneLabel: "Phone Number",
+        locationLabel: "Village / Location",
+        registerButton: "Register",
+        backHome: "Back to Home",
+        namePlaceholder: "Enter your full name",
+        emailPlaceholder: "Enter your email",
+        passwordPlaceholder: "Create a password",
+        phonePlaceholder: "Enter 10-digit phone number",
+        locationPlaceholder: "Enter your village"
+    },
+
+    kn: {
+        title: "🌱 ರೈತರ ನೋಂದಣಿ",
+        subtitle: "ನಿಮ್ಮ ರೈತರ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+        nameLabel: "ಪೂರ್ಣ ಹೆಸರು",
+        emailLabel: "ಇಮೇಲ್ ವಿಳಾಸ",
+        passwordLabel: "ಪಾಸ್‌ವರ್ಡ್",
+        phoneLabel: "ದೂರವಾಣಿ ಸಂಖ್ಯೆ",
+        locationLabel: "ಗ್ರಾಮ / ಸ್ಥಳ",
+        registerButton: "ನೋಂದಣಿ ಮಾಡಿ",
+        backHome: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ",
+        namePlaceholder: "ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        emailPlaceholder: "ನಿಮ್ಮ ಇಮೇಲ್ ನಮೂದಿಸಿ",
+        passwordPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        phonePlaceholder: "10 ಅಂಕಿಯ ದೂರವಾಣಿ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ",
+        locationPlaceholder: "ನಿಮ್ಮ ಗ್ರಾಮದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ"
+    },
+
+    te: {
+        title: "🌱 రైతు నమోదు",
+        subtitle: "మీ రైతు ఖాతాను సృష్టించండి",
+        nameLabel: "పూర్తి పేరు",
+        emailLabel: "ఈమెయిల్ చిరునామా",
+        passwordLabel: "పాస్‌వర్డ్",
+        phoneLabel: "ఫోన్ నంబర్",
+        locationLabel: "గ్రామం / ప్రాంతం",
+        registerButton: "నమోదు చేయండి",
+        backHome: "హోమ్‌కు తిరిగి వెళ్లండి",
+        namePlaceholder: "మీ పూర్తి పేరును నమోదు చేయండి",
+        emailPlaceholder: "మీ ఈమెయిల్ నమోదు చేయండి",
+        passwordPlaceholder: "పాస్‌వర్డ్ సృష్టించండి",
+        phonePlaceholder: "10 అంకెల ఫోన్ నంబర్ నమోదు చేయండి",
+        locationPlaceholder: "మీ గ్రామం పేరును నమోదు చేయండి"
+    },
+
+    ta: {
+        title: "🌱 விவசாயி பதிவு",
+        subtitle: "உங்கள் விவசாயி கணக்கை உருவாக்கவும்",
+        nameLabel: "முழு பெயர்",
+        emailLabel: "மின்னஞ்சல் முகவரி",
+        passwordLabel: "கடவுச்சொல்",
+        phoneLabel: "தொலைபேசி எண்",
+        locationLabel: "கிராமம் / இடம்",
+        registerButton: "பதிவு செய்யவும்",
+        backHome: "முகப்புக்குத் திரும்பவும்",
+        namePlaceholder: "உங்கள் முழு பெயரை உள்ளிடவும்",
+        emailPlaceholder: "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+        passwordPlaceholder: "கடவுச்சொல்லை உருவாக்கவும்",
+        phonePlaceholder: "10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்",
+        locationPlaceholder: "உங்கள் கிராமத்தின் பெயரை உள்ளிடவும்"
+    },
+
+    hi: {
+        title: "🌱 किसान पंजीकरण",
+        subtitle: "अपना किसान खाता बनाएं",
+        nameLabel: "पूरा नाम",
+        emailLabel: "ईमेल पता",
+        passwordLabel: "पासवर्ड",
+        phoneLabel: "फोन नंबर",
+        locationLabel: "गांव / स्थान",
+        registerButton: "पंजीकरण करें",
+        backHome: "होम पर वापस जाएं",
+        namePlaceholder: "अपना पूरा नाम दर्ज करें",
+        emailPlaceholder: "अपना ईमेल दर्ज करें",
+        passwordPlaceholder: "पासवर्ड बनाएं",
+        phonePlaceholder: "10 अंकों का फोन नंबर दर्ज करें",
+        locationPlaceholder: "अपने गांव का नाम दर्ज करें"
+    }
+
+};
+
+function changeLanguage(language) {
+
+    const selected = translations[language] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if (selected[key]) {
+            element.textContent = selected[key];
+        }
+
+    });
+
+    document.getElementById("name").placeholder = selected.namePlaceholder;
+    document.getElementById("email").placeholder = selected.emailPlaceholder;
+    document.getElementById("password").placeholder = selected.passwordPlaceholder;
+    document.getElementById("phone").placeholder = selected.phonePlaceholder;
+    document.getElementById("location").placeholder = selected.locationPlaceholder;
+
+    document.documentElement.lang = language;
+
+    localStorage.setItem("farmconnect_language", language);
+}
+
+const languageSelect = document.getElementById("languageSelect");
+
+const savedLanguage = localStorage.getItem("farmconnect_language") || "en";
+
+languageSelect.value = savedLanguage;
+
+changeLanguage(savedLanguage);
+
+languageSelect.addEventListener("change", function() {
+    changeLanguage(this.value);
+});
+
+</script>
+
+</body>
+</html>
